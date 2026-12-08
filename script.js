@@ -6,6 +6,7 @@ let manualPause = false;
 
 let motionPaused = reducedMotion.matches || manualPause;
 let redrawBackground = () => {};
+let scrollSource = () => window.scrollY;
 let refreshMotion = () => {};
 
 function syncThemeButton() {
@@ -74,12 +75,13 @@ document.addEventListener('keydown', event => {
   }
 });
 
-// Light filaments are drawn locally. No video, framework, or WebGL dependency.
+// Light filaments: the WebGL ribbon when Three.js is available, else a 2D canvas.
 (() => {
   const canvas = document.getElementById('light-trails');
   const webgl = window.createRibbonExperience?.(canvas, {
     isLight: () => root.classList.contains('light'),
     isPaused: () => motionPaused,
+    scrollY: now => scrollSource(now),
   });
   if (webgl) {
     redrawBackground = webgl.draw;
@@ -293,6 +295,13 @@ setMobileMenu(false, false);
 
 let scrollPending = false;
 let activeSection;
+// Section positions are measured on layout changes, not on every scroll frame.
+const sectionTops = new Map();
+function measureSections() {
+  for (const section of sections) sectionTops.set(section, section.getBoundingClientRect().top + window.scrollY);
+}
+measureSections();
+if ('ResizeObserver' in window) new ResizeObserver(() => { measureSections(); updateScroll(); }).observe(document.body);
 function updateScroll() {
   scrollPending = false;
   const scrollY = window.scrollY;
@@ -301,7 +310,7 @@ function updateScroll() {
   const activeThreshold = viewportHeight * .42;
   let current = '';
   for (const section of sections) {
-    if (section.getBoundingClientRect().top <= activeThreshold) current = section.id;
+    if (sectionTops.get(section) - scrollY <= activeThreshold) current = section.id;
   }
 
   progress.style.transform = `scaleX(${range > 0 ? scrollY / range : 0})`;
@@ -319,6 +328,49 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 window.addEventListener('resize', updateScroll, { passive: true });
 updateScroll();
+
+// Smooth scrolling: mouse-wheel and trackpad input glides to its destination.
+// Touch, keyboard, the scrollbar and anchor links keep their native behaviour,
+// as do nested scrollers (the profile dialog, the mobile menu).
+(() => {
+  let target = window.scrollY, current = target, frame = 0, last = 0;
+  const stop = () => { if (frame) { cancelAnimationFrame(frame); frame = 0; } };
+  const scrollsItself = element => {
+    for (; element && element !== document.body && element !== root; element = element.parentElement) {
+      if (element.scrollHeight > element.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(element).overflowY)) return true;
+    }
+    return false;
+  };
+  // Easing advances once per frame, whichever of the two loops asks first.
+  let advancedAt = 0;
+  function advance(now) {
+    if (now === advancedAt) return;
+    advancedAt = now;
+    const delta = Math.min(Math.max(now - last, 0) / 1000, .05);
+    last = now;
+    current += (target - current) * (1 - Math.exp(-delta * 8));
+    if (Math.abs(target - current) < .3) current = target;
+  }
+  function step(now) {
+    advance(now);
+    window.scrollTo({ top: current, behavior: 'instant' });
+    frame = current === target ? 0 : requestAnimationFrame(step);
+  }
+  scrollSource = now => { if (!frame) return window.scrollY; advance(now); return current; };
+  window.addEventListener('wheel', event => {
+    if (event.ctrlKey || event.metaKey || event.defaultPrevented || motionPaused || !finePointer.matches) return;
+    if (overlay.classList.contains('open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || scrollsItself(event.target)) return;
+    event.preventDefault();
+    if (!frame) { current = target = window.scrollY; last = performance.now(); }
+    const scale = event.deltaMode === 1 ? 32 : event.deltaMode === 2 ? window.innerHeight : 1;
+    target = Math.max(0, Math.min(root.scrollHeight - window.innerHeight, target + event.deltaY * scale));
+    if (!frame && target !== current) frame = requestAnimationFrame(step);
+  }, { passive: false });
+  // Any other way of scrolling takes over immediately.
+  ['pointerdown', 'keydown', 'touchstart'].forEach(type => window.addEventListener(type, stop, { passive: true }));
+  window.addEventListener('scroll', () => { if (frame && Math.abs(window.scrollY - current) > 3) stop(); }, { passive: true });
+  reducedMotion.addEventListener('change', stop);
+})();
 
 // Accessible text masks preserve original wording and semantic headings.
 function splitText(element, characters = false) {
@@ -382,26 +434,116 @@ if (window.gsap && window.ScrollTrigger) {
     previousRefresh();
     if (motionPaused) {
       reveals.forEach(tween => { tween.progress(1); tween.scrollTrigger?.kill(); tween.kill(); });
-      gsap.killTweensOf('#typed-role');
-      gsap.set('#typed-role', { yPercent: 0, opacity: 1 });
     }
   };
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 }
 
+// Typewriter text: the hero tag types in once, the role retypes itself on a loop.
+function makeCaret() {
+  const caret = document.createElement('span');
+  caret.className = 'type-caret';
+  caret.setAttribute('aria-hidden', 'true');
+  return caret;
+}
+const heroTag = document.querySelector('.hero-tag');
+const tagText = heroTag.textContent.trim();
+if (!motionPaused) {
+  // The untyped remainder stays in place, invisible, so the pill never resizes.
+  const line = document.createElement('span');
+  const typed = document.createElement('span');
+  const rest = document.createElement('span');
+  const caret = makeCaret();
+  rest.className = 'type-rest';
+  rest.textContent = tagText;
+  line.append(typed, caret, rest);
+  heroTag.replaceChildren(line);
+  let count = 0;
+  const typeTag = () => {
+    if (motionPaused) { heroTag.textContent = tagText; return; }
+    count++;
+    typed.textContent = tagText.slice(0, count);
+    rest.textContent = tagText.slice(count);
+    if (count < tagText.length) setTimeout(typeTag, 24 + Math.random() * 36);
+    else setTimeout(() => caret.remove(), 1500);
+  };
+  setTimeout(typeTag, 450);
+}
+
 const roles = ['Senior Developer', 'Frontend Specialist', 'React Developer', 'UI Engineer'];
-let roleIndex = 0;
 const role = document.getElementById('typed-role');
-setInterval(() => {
-  if (motionPaused || document.hidden) return;
-  roleIndex = (roleIndex + 1) % roles.length;
-  if (window.gsap) {
-    gsap.to(role, { yPercent: -105, opacity: 0, duration: .35, ease: 'power2.in', onComplete: () => {
-      role.textContent = roles[roleIndex];
-      gsap.fromTo(role, { yPercent: 105 }, { yPercent: 0, opacity: 1, duration: .65, ease: 'power3.out' });
-    }});
-  } else { role.textContent = roles[roleIndex]; }
-}, 4000);
+role.parentElement.setAttribute('aria-label', roles[0]);
+role.setAttribute('aria-hidden', 'true');
+role.after(makeCaret());
+let roleIndex = 0;
+let roleShown = motionPaused ? roles[0].length : 0;
+let roleDeleting = false;
+function typeRole() {
+  const target = roles[roleIndex];
+  let wait = 1000;
+  if (motionPaused) { roleShown = target.length; roleDeleting = false; }
+  else if (document.hidden) { /* hold */ }
+  else if (!roleDeleting && roleShown < target.length) {
+    roleShown++;
+    wait = roleShown === target.length ? 2600 : 40 + Math.random() * 45;
+  } else if (!roleDeleting) { roleDeleting = true; wait = 30; }
+  else if (roleShown > 0) { roleShown--; wait = 24; }
+  else { roleDeleting = false; roleIndex = (roleIndex + 1) % roles.length; wait = 320; }
+  role.textContent = roles[roleIndex].slice(0, roleShown);
+  setTimeout(typeRole, wait);
+}
+role.textContent = roles[0].slice(0, roleShown);
+setTimeout(typeRole, 1150);
+
+// A soft ring trails the pointer and swells over anything clickable.
+if (window.gsap) {
+  const ring = document.createElement('div');
+  ring.className = 'cursor-ring';
+  ring.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(ring);
+  const ringX = gsap.quickTo(ring, 'x', { duration: 0.5, ease: 'power3.out' });
+  const ringY = gsap.quickTo(ring, 'y', { duration: 0.5, ease: 'power3.out' });
+  let ringShown = false;
+  window.addEventListener('pointermove', event => {
+    if (!finePointer.matches || motionPaused || event.pointerType !== 'mouse') { ring.classList.remove('is-visible'); ringShown = false; return; }
+    if (!ringShown) { gsap.set(ring, { x: event.clientX, y: event.clientY }); ringShown = true; }
+    ringX(event.clientX);
+    ringY(event.clientY);
+    ring.classList.add('is-visible');
+    ring.classList.toggle('is-active', Boolean(event.target.closest?.('a, button, .skill-item, .project-card')));
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { ring.classList.remove('is-visible'); ringShown = false; });
+}
+
+// The hero glass panel leans toward the pointer, like the ribbon behind it.
+if (window.gsap) {
+  const panel = document.querySelector('.hero-right');
+  const sideBySide = window.matchMedia('(min-width: 801px)');
+  const tiltX = gsap.quickTo(panel, 'rotationX', { duration: 0.9, ease: 'power3.out' });
+  const tiltY = gsap.quickTo(panel, 'rotationY', { duration: 0.9, ease: 'power3.out' });
+  const shiftX = gsap.quickTo(panel, 'x', { duration: 0.9, ease: 'power3.out' });
+  let tilting = false;
+  const settle = () => {
+    if (!tilting) return;
+    tilting = false;
+    tiltX(0); tiltY(0); shiftX(0);
+  };
+  window.addEventListener('pointermove', event => {
+    const usable = finePointer.matches && sideBySide.matches && !motionPaused
+      && event.pointerType === 'mouse' && window.scrollY < window.innerHeight;
+    if (!usable) { settle(); return; }
+    if (!tilting) { gsap.set(panel, { transformPerspective: 1100 }); tilting = true; }
+    const x = event.clientX / window.innerWidth - .5;
+    const y = event.clientY / window.innerHeight - .5;
+    tiltX(-y * 7);
+    tiltY(x * 9);
+    shiftX(x * 10);
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', settle);
+  window.addEventListener('scroll', () => { if (window.scrollY >= window.innerHeight) settle(); }, { passive: true });
+  sideBySide.addEventListener('change', settle);
+  reducedMotion.addEventListener('change', settle);
+}
 
 if (window.gsap) {
   document.querySelectorAll('.project-card').forEach(card => {
@@ -437,3 +579,89 @@ if (window.gsap) {
     });
   });
 }
+
+// Skill icons: draw in as they scroll into view, replay on hover. A replay
+// always runs to the end, so leaving early never cuts it off.
+(() => {
+  const items = [...document.querySelectorAll('.skill-item')].filter(item => item.querySelector('.skill-icon'));
+  if (!items.length || !('IntersectionObserver' in window)) return;
+  const playTime = new Map();
+  items.forEach(item => {
+    const shapes = item.querySelectorAll('.skill-icon :is(path, circle, ellipse, rect)');
+    shapes.forEach((shape, index) => {
+      shape.setAttribute('pathLength', '1');
+      shape.style.setProperty('--i', index);
+    });
+    const siblings = [...item.parentElement.children];
+    item.style.setProperty('--d', `${siblings.indexOf(item) * 90}ms`);
+    playTime.set(item, 1500 + (shapes.length - 1) * 110);
+    item.addEventListener('pointerenter', event => {
+      if (motionPaused || event.pointerType === 'touch' || !item.classList.contains('is-drawn') || item.classList.contains('is-playing')) return;
+      item.classList.add('is-playing');
+      setTimeout(() => item.classList.remove('is-playing'), playTime.get(item));
+    });
+  });
+  root.classList.add('icons-ready');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-drawn');
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  items.forEach(item => observer.observe(item));
+})();
+
+// Tech strip: each label gets a small line icon that draws itself in the first
+// time the strip is seen. Icons already used in Skills are reused from there.
+(() => {
+  const strip = document.querySelector('.marquee-wrap');
+  if (!strip) return;
+  const drawn = shapes => `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${shapes}</svg>`;
+  const fromSkills = name => document.querySelector(`.skills-container .icon-${name}`)?.outerHTML;
+  const icons = {
+    'React.js': fromSkills('react'),
+    'Next.js': drawn('<circle cx="16" cy="16" r="13"/><path d="M11 22V10l11 14M21 10v8"/>'),
+    'Tailwind CSS': fromSkills('tailwind'),
+    'GSAP': fromSkills('gsap'),
+    'WordPress': fromSkills('wordpress'),
+    'JavaScript': fromSkills('js'),
+    'ASP.NET MVC': drawn('<path d="m11 9-7 7 7 7"/><path d="m21 9 7 7-7 7"/><path d="m18 6-4 20"/>'),
+    'SEO Optimization': fromSkills('search'),
+    'GSAP Animations': drawn('<path d="M3 24c8 0 8-16 13-16s5 16 13 16"/><circle cx="16" cy="8" r="2.2"/>'),
+    'Three.js': fromSkills('three'),
+    'WebGL': drawn('<path d="M16 4 3 27h26Z"/><path d="M16 4v23"/><path d="M9.5 15.5h13"/>'),
+  };
+  const names = Object.keys(icons);
+  strip.querySelectorAll('.marquee-item').forEach(item => {
+    const text = [...item.childNodes].find(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+    const markup = text && icons[text.textContent.trim()];
+    if (!markup) return;
+    const label = document.createElement('span');
+    label.className = 'marquee-label';
+    label.innerHTML = markup;
+    const icon = label.firstElementChild;
+    icon.setAttribute('class', 'marquee-icon');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.querySelectorAll('path, circle, ellipse, rect').forEach((shape, index) => {
+      shape.setAttribute('pathLength', '1');
+      shape.style.setProperty('--i', index);
+    });
+    label.style.setProperty('--d', `${names.indexOf(text.textContent.trim()) * 110}ms`);
+    const words = document.createElement('span');
+    words.className = 'marquee-text';
+    words.textContent = text.textContent.trim();
+    label.append(words);
+    item.style.setProperty('--d', label.style.getPropertyValue('--d'));
+    text.replaceWith(label);
+  });
+  strip.classList.add('has-icons');
+  if (motionPaused || !('IntersectionObserver' in window)) { strip.classList.add('is-drawn'); return; }
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    // Wait for the hero entrance to settle so the draw-in is not lost in it.
+    setTimeout(() => strip.classList.add('is-drawn'), 500);
+    observer.disconnect();
+  });
+  observer.observe(strip);
+})();
