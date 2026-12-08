@@ -490,3 +490,16 @@ nav { border-radius: var(--radius); }
 .hero-tag, .btn-ghost { backdrop-filter: none; -webkit-backdrop-filter: none; }
 .btn-ghost, .hero-tag { background: var(--glass-panel); }
 .project-card:hover .btn-ghost, .btn-ghost:hover { background: rgba(var(--accent-rgb), .08); }
+
+/* Two roles at one company: a short timeline inside the experience card. */
+.exp-roles { position: relative; display: grid; gap: 12px; margin-bottom: 16px; padding-left: 20px; }
+.exp-roles::before { content: ""; position: absolute; left: 3px; top: 14px; bottom: 10px; width: 1px; background: linear-gradient(var(--accent), var(--border)); opacity: .6; }
+.exp-role-row { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.exp-role-row::before { content: ""; position: absolute; left: -20px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--bg); border: 1px solid var(--accent); }
+.exp-role-row:first-child::before { background: var(--accent); box-shadow: 0 0 12px rgba(var(--accent-rgb), .4); }
+.exp-roles .exp-role { margin-bottom: 0; }
+.exp-role-row:not(:first-child) .exp-role { font-size: 17px; color: var(--muted); }
+.exp-role-row:not(:first-child)::before { top: .45em; }
+.exp-role-date { margin-left: auto; font-family: "DM Mono", monospace; font-size: 10px; color: var(--muted); white-space: nowrap; }
+.exp-promoted { font-family: "DM Mono", monospace; font-size: 9px; padding: 4px 8px; color: var(--accent); border: 1px solid var(--border); background: rgba(var(--accent-rgb), .06); border-radius: var(--radius); white-space: nowrap; }
+@media (max-width: 580px) { .exp-role-date { margin-left: 0; flex-basis: 100%; } }
