@@ -426,17 +426,6 @@ nav { border-radius: var(--radius); }
   .project-name { font-size: 21px; }
 }
 
-/* Typewriter caret, pointer ring. */
-#typed-role { display: inline; }
-.type-rest { opacity: 0; }
-.type-caret { display: inline-block; width: 0; height: 1.1em; margin-left: 2px; vertical-align: -.18em; box-shadow: 1px 0 0 .5px var(--accent); animation: caret-blink 1s steps(1) infinite; }
-@keyframes caret-blink { 50% { opacity: 0; } }
-.motion-paused .type-caret { display: none; }
-.cursor-ring { position: fixed; top: 0; left: 0; z-index: 400; width: 30px; height: 30px; margin: -15px 0 0 -15px; border: 1px solid rgba(var(--accent-rgb), .55); border-radius: 50%; pointer-events: none; opacity: 0; scale: .6; transition: opacity .3s, scale .35s cubic-bezier(.22, 1, .36, 1), background .3s, border-color .3s; }
-.cursor-ring.is-visible { opacity: 1; scale: 1; }
-.cursor-ring.is-active { scale: 1.7; background: rgba(var(--accent-rgb), .08); border-color: rgba(var(--accent-rgb), .8); }
-@media (prefers-reduced-motion: reduce) { .cursor-ring { display: none; } }
-
 /* The whole project card is the link: its anchor stretches over the card, so
    hovering or clicking anywhere on it works. Anchors here must stay untransformed
    and unfiltered, or the stretched area would collapse back to the anchor. */
@@ -503,3 +492,25 @@ nav { border-radius: var(--radius); }
 .exp-role-date { margin-left: auto; font-family: "DM Mono", monospace; font-size: 10px; color: var(--muted); white-space: nowrap; }
 .exp-promoted { font-family: "DM Mono", monospace; font-size: 9px; padding: 4px 8px; color: var(--accent); border: 1px solid var(--border); background: rgba(var(--accent-rgb), .06); border-radius: var(--radius); white-space: nowrap; }
 @media (max-width: 580px) { .exp-role-date { margin-left: 0; flex-basis: 100%; } }
+
+/* Typewriter caret, pointer ring. */
+#typed-role { display: inline; }
+.type-rest { opacity: 0; }
+.type-caret { display: inline-block; width: 0; height: 1.1em; margin-left: 2px; vertical-align: -.18em; box-shadow: 1px 0 0 .5px var(--accent); animation: caret-blink 1s steps(1) infinite; }
+@keyframes caret-blink { 50% { opacity: 0; } }
+.motion-paused .type-caret { display: none; }
+.cursor-ring { position: fixed; top: 0; left: 0; z-index: 400; width: 30px; height: 30px; margin: -15px 0 0 -15px; border: 1px solid rgba(var(--accent-rgb), .55); border-radius: 50%; pointer-events: none; opacity: 0; scale: .6; transition: opacity .3s, scale .35s cubic-bezier(.22, 1, .36, 1), background .3s, border-color .3s; }
+.cursor-ring.is-visible { opacity: 1; scale: 1; }
+.cursor-ring.is-active { scale: 1.7; background: rgba(var(--accent-rgb), .08); border-color: rgba(var(--accent-rgb), .8); }
+@media (prefers-reduced-motion: reduce) { .cursor-ring { display: none; } }
+
+/* Hero name hover: --h (0–1, set per letter by script.js). The fill clears
+   faster than the outline arrives, so half-way states stay clean. */
+.hero-name .text-piece {
+  --h: 0; --fill: var(--text);
+  color: color-mix(in srgb, var(--fill) calc((1 - var(--h)) * (1 - var(--h)) * 100%), transparent);
+  -webkit-text-stroke: calc(min(1, var(--h) * 2.2) * 1.2px) color-mix(in srgb, var(--fill) 75%, var(--accent));
+  text-shadow: 0 0 calc(var(--h) * 26px) rgba(var(--accent-rgb), calc(var(--h) * .35));
+  translate: 0 calc(var(--h) * -0.03em);
+}
+.hero-name .highlight .text-piece { --fill: var(--accent); }

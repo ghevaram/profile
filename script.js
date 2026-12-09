@@ -665,3 +665,60 @@ if (window.gsap) {
   });
   observer.observe(strip);
 })();
+
+// Hero name: the letters nearest the pointer hollow out into a clean glowing
+// outline, lift slightly and lean with the pointer's movement like liquid, then
+// ease back to solid as it moves on. Mouse only; off with motion reduced.
+(() => {
+  const name = document.querySelector('.hero-name');
+  const pieces = name ? [...name.querySelectorAll('.text-piece')] : [];
+  if (!pieces.length || !window.gsap) return;
+  const value = new Float32Array(pieces.length);
+  const lean = pieces.map(piece => gsap.quickTo(piece, 'skewX', { duration: 0.9, ease: 'elastic.out(1, 0.45)' }));
+  let centers = null, pointer = null, settled = true, velocity = 0, lastX = null;
+  const measure = () => {
+    const base = name.getBoundingClientRect();
+    centers = pieces.map(piece => {
+      const r = piece.getBoundingClientRect();
+      return { x: r.left - base.left + r.width / 2, y: r.top - base.top + r.height / 2, unit: r.height * 0.5 };
+    });
+  };
+  name.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || motionPaused || !finePointer.matches) return;
+    if (!centers) measure();
+    const base = name.getBoundingClientRect();
+    pointer = { x: event.clientX - base.left, y: event.clientY - base.top };
+    settled = false;
+  });
+  name.addEventListener('pointerleave', () => { pointer = null; lastX = null; });
+  window.addEventListener('resize', () => { centers = null; }, { passive: true });
+  document.fonts?.ready.then(() => { centers = null; });
+
+  gsap.ticker.add((time, deltaMs) => {
+    if (settled) return;
+    const dt = Math.min(deltaMs / 1000, 0.05) || 0.016;
+    // Horizontal pointer speed, smoothed, drives the lean.
+    const speed = pointer && lastX !== null ? (pointer.x - lastX) / dt : 0;
+    lastX = pointer ? pointer.x : null;
+    velocity += (speed - velocity) * (1 - Math.exp(-dt * 8));
+    let moving = Math.abs(velocity) > 5;
+    pieces.forEach((piece, index) => {
+      let target = 0;
+      if (pointer && centers && !motionPaused) {
+        const c = centers[index];
+        const d = Math.hypot((pointer.x - c.x) / c.unit, (pointer.y - c.y) / (c.unit * 1.3));
+        target = 1 - Math.min(1, Math.max(0, (d - 0.4) / 1.2));
+        target = target * target * (3 - 2 * target);
+      }
+      // Hollow out briskly, refill gently.
+      const rate = target > value[index] ? 9 : 3;
+      const next = value[index] + (target - value[index]) * (1 - Math.exp(-dt * rate));
+      if (Math.abs(target - next) > 0.002) moving = true;
+      value[index] = Math.abs(target - next) <= 0.002 ? target : next;
+      if (value[index] > 0.001) piece.style.setProperty('--h', value[index].toFixed(3));
+      else piece.style.removeProperty('--h');
+      lean[index](Math.max(-9, Math.min(9, -velocity * 0.012)) * value[index]);
+    });
+    if (!moving && !pointer) { settled = true; pieces.forEach((piece, index) => lean[index](0)); }
+  });
+})();
