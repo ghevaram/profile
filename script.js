@@ -362,7 +362,7 @@ updateScroll();
   scrollSource = now => { if (!frame) return window.scrollY; advance(now); return current; };
   window.addEventListener('wheel', event => {
     if (event.ctrlKey || event.metaKey || event.defaultPrevented || motionPaused || !finePointer.matches) return;
-    if (overlay.classList.contains('open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || scrollsItself(event.target)) return;
+    if (document.getElementById('modal')?.classList.contains('open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || scrollsItself(event.target)) return;
     event.preventDefault();
     if (!frame) { current = target = window.scrollY; last = performance.now(); }
     const scale = event.deltaMode === 1 ? 32 : event.deltaMode === 2 ? window.innerHeight : 1;
@@ -623,8 +623,8 @@ if (window.gsap) {
   const drawn = shapes => `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${shapes}</svg>`;
   const fromSkills = name => document.querySelector(`.skills-container .icon-${name}`)?.outerHTML;
   const icons = {
-    'React.js': fromSkills('react'),
     'Next.js': drawn('<circle cx="16" cy="16" r="13"/><path d="M11 22V10l11 14M21 10v8"/>'),
+    'React.js': fromSkills('react'),
     'Tailwind CSS': fromSkills('tailwind'),
     'GSAP': fromSkills('gsap'),
     'WordPress': fromSkills('wordpress'),
@@ -728,3 +728,13 @@ if (window.gsap) {
 
 // Footer: keep the copyright year current.
 { const year = document.getElementById('year'); if (year) year.textContent = new Date().getFullYear(); }
+
+// Skills cards: a soft spotlight follows the mouse across each card.
+document.querySelectorAll('.skill-card').forEach(card => {
+  card.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') return;
+    const box = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${event.clientX - box.left}px`);
+    card.style.setProperty('--my', `${event.clientY - box.top}px`);
+  }, { passive: true });
+});

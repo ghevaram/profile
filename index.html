@@ -58,7 +58,7 @@
         "address": { "@type": "PostalAddress", "addressLocality": "Pune", "addressRegion": "Maharashtra", "addressCountry": "IN" },
         "worksFor": { "@type": "Organization", "name": "Ink Media", "url": "https://inkmedia.in/" },
         "alumniOf": { "@type": "CollegeOrUniversity", "name": "Savitribai Phule Pune University" },
-        "knowsAbout": ["React", "Next.js", "JavaScript", "GSAP", "Tailwind CSS", "WordPress", "Three.js", "WebGL", "SEO", "Web Performance"],
+        "knowsAbout": ["React", "Next.js", "TypeScript", "JavaScript", "GSAP", "Tailwind CSS", "WordPress", "Three.js", "WebGL", "SEO", "Web Performance"],
         "sameAs": ["https://www.linkedin.com/in/ghevaram-suthar-63209321b", "https://github.com/ghevaram"]
       }
     </script>
@@ -220,10 +220,10 @@
         <!-- MARQUEE -->
         <div class="marquee-wrap">
           <div class="marquee-inner">
+            <span class="marquee-item">Next.js <span class="dot">●</span></span>
             <span class="marquee-item"
               >React.js <span class="dot">●</span></span
             >
-            <span class="marquee-item">Next.js <span class="dot">●</span></span>
             <span class="marquee-item"
               >Tailwind CSS <span class="dot">●</span></span
             >
@@ -249,10 +249,10 @@
             <span class="marquee-item"
               >WebGL <span class="dot">●</span></span
             >
+            <span class="marquee-item">Next.js <span class="dot">●</span></span>
             <span class="marquee-item"
               >React.js <span class="dot">●</span></span
             >
-            <span class="marquee-item">Next.js <span class="dot">●</span></span>
             <span class="marquee-item"
               >Tailwind CSS <span class="dot">●</span></span
             >
@@ -539,13 +539,17 @@
       <!-- SKILLS -->
       <section id="skills">
         <div class="section-label">Skills</div>
-        <h2 class="section-title">What I Actually Build With</h2>
-        <div class="skills-container">
-          <div>
-            <div class="skill-group-title">Core Stack</div>
+        <h2 class="section-title">The stack behind the work</h2>
+        <div class="skills-container skills-bento">
+          <article class="skill-card skill-card--wide">
+            <div class="skill-card-head">
+              <h3 class="skill-card-title">Frontend Engineering</h3>
+              <span class="skill-card-num" aria-hidden="true">01</span>
+            </div>
+            <p class="skill-card-desc">Component-driven sites and web apps in Next.js and React — responsive, accessible and fast on every screen.</p>
             <div class="skill-items">
-              <span class="skill-item highlight-skill"
-                ><svg
+                <span class="skill-item"><svg class="skill-icon icon-next" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="13" /><path d="M11 22V10l11 14M21 10v8" /></svg><span>Next.js</span></span>
+                <span class="skill-item"><svg
                   class="skill-icon icon-js"
                   viewBox="0 0 32 32"
                   fill="none"
@@ -558,11 +562,9 @@
                   <rect x="3" y="3" width="26" height="26" rx="3" />
                   <path
                     d="M16 13v10q0 4-5 2m10-1q6 3 6-1c0-4-7-2-7-7q0-4 6-2"
-                  /></svg
-                ><span>JavaScript (ES6+, DOM, Async)</span></span
-              >
-              <span class="skill-item highlight-skill"
-                ><svg
+                  /></svg><span>JavaScript (ES6+)</span></span>
+                <span class="skill-item"><svg class="skill-icon icon-ts" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="3" /><path d="M7.5 14.5h9M12 14.5V25M26 16q-5-3-6.5 0c-1 4 7.5 2 6.5 7q-1.5 3-7.5.5" /></svg><span>TypeScript</span></span>
+                <span class="skill-item"><svg
                   class="skill-icon icon-react"
                   viewBox="0 0 32 32"
                   fill="none"
@@ -587,11 +589,8 @@
                     rx="14"
                     ry="5"
                     transform="rotate(120 16 16)"
-                  /></svg
-                ><span>React / Next.js (Projects, Routing, APIs)</span></span
-              >
-              <span class="skill-item highlight-skill"
-                ><svg
+                  /></svg><span>React</span></span>
+                <span class="skill-item"><svg
                   class="skill-icon icon-html"
                   viewBox="0 0 32 32"
                   fill="none"
@@ -603,48 +602,8 @@
                 >
                   <path
                     d="m5 3 2 23 9 3 9-3 2-23Z M23 9H10l1 7h11l-1 6-5 2-5-2"
-                  /></svg
-                ><span
-                  >HTML5 &amp; CSS3 (Responsive layouts, semantic markup)</span
-                ></span
-              >
-              <span class="skill-item highlight-skill"
-                ><svg
-                  class="skill-icon icon-wordpress"
-                  viewBox="0 0 32 32"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="16" cy="16" r="13" />
-                  <path d="m6 10 6 15 4-11 5 11 5-15M5 10h8m2 0h7" /></svg
-                ><span>WordPress (Custom Development)</span></span
-              >
-              <span class="skill-item highlight-skill"
-                ><svg
-                  class="skill-icon icon-database"
-                  viewBox="0 0 32 32"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <ellipse cx="16" cy="7" rx="11" ry="4" />
-                  <path d="M5 7v18c0 6 22 6 22 0V7M5 16c0 6 22 6 22 0" /></svg
-                ><span
-                  >PostgreSQL (Database design, CRUD operations)</span
-                ></span
-              >
-            </div>
-            <div class="skill-group-title">Styling & UI</div>
-            <div class="skill-items">
-              <span class="skill-item highlight-skill"
-                ><svg
+                  /></svg><span>HTML5 &amp; CSS3</span></span>
+                <span class="skill-item"><svg
                   class="skill-icon icon-tailwind"
                   viewBox="0 0 32 32"
                   fill="none"
@@ -656,41 +615,8 @@
                 >
                   <path
                     d="M3 13q4-12 13-5 5 5 13-1-4 12-13 5-5-5-13 1ZM3 24q4-12 13-5 5 5 13-1-4 12-13 5-5-5-13 1Z"
-                  /></svg
-                ><span>Tailwind CSS (Primary)</span></span
-              >
-              <span class="skill-item highlight-skill"
-                ><svg
-                  class="skill-icon icon-gsap"
-                  viewBox="0 0 32 32"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m18 2-14 17h10l-1 11 15-19H17Z" /></svg
-                ><span>GSAP (Advanced Animations)</span></span
-              >
-              <span class="skill-item highlight-skill"
-                ><svg
-                  class="skill-icon icon-three"
-                  viewBox="0 0 32 32"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M16 3 4 9.5v13L16 29l12-6.5v-13Z" />
-                  <path d="M4 9.5 16 16l12-6.5" />
-                  <path d="M16 16v13" /></svg
-                ><span>Three.js / WebGL (3D scenes &amp; shaders)</span></span
-              >
-              <span class="skill-item highlight-skill"
-                ><svg
+                  /></svg><span>Tailwind CSS</span></span>
+                <span class="skill-item"><svg
                   class="skill-icon icon-bootstrap"
                   viewBox="0 0 32 32"
                   fill="none"
@@ -702,11 +628,42 @@
                 >
                   <path
                     d="M7 4h18l2 8 3 4-3 4-2 8H7l-2-8-3-4 3-4Z M12 9h6c6 0 6 7 0 7h-6v-7Zm0 7h7c6 0 6 7 0 7h-7Z"
-                  /></svg
-                ><span>Bootstrap</span></span
-              >
-              <span class="skill-item highlight-skill"
-                ><svg
+                  /></svg><span>Bootstrap</span></span>
+            </div>
+          </article>
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <h3 class="skill-card-title">Motion &amp; 3D</h3>
+              <span class="skill-card-num" aria-hidden="true">02</span>
+            </div>
+            <p class="skill-card-desc">Scroll-driven animation and real-time WebGL that make a brand feel alive.</p>
+            <div class="skill-items">
+                <span class="skill-item"><svg
+                  class="skill-icon icon-gsap"
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m18 2-14 17h10l-1 11 15-19H17Z" /></svg><span>GSAP</span></span>
+                <span class="skill-item"><svg class="skill-icon icon-trigger" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="3" width="12" height="26" rx="6" /><path d="M16 8v5" /><path d="M2 19h6M24 19h6" /></svg><span>ScrollTrigger</span></span>
+                <span class="skill-item"><svg
+                  class="skill-icon icon-three"
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M16 3 4 9.5v13L16 29l12-6.5v-13Z" />
+                  <path d="M4 9.5 16 16l12-6.5" />
+                  <path d="M16 16v13" /></svg><span>Three.js / WebGL</span></span>
+                <span class="skill-item"><svg
                   class="skill-icon icon-scroll"
                   viewBox="0 0 32 32"
                   fill="none"
@@ -716,20 +673,18 @@
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M10 4v24m-5-5 5 5 5-5M22 28V4m-5 5 5-5 5 5" /></svg
-                ><span
-                  >Lenis / Locomotive (Custom smooth scroll
-                  implementations)</span
-                ></span
-              >
+                  <path d="M10 4v24m-5-5 5 5 5-5M22 28V4m-5 5 5-5 5 5" /></svg><span>Lenis / Locomotive</span></span>
             </div>
-          </div>
-          <div>
-            <div class="skill-group-title">Tools I Use</div>
+          </article>
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <h3 class="skill-card-title">CMS &amp; Backend</h3>
+              <span class="skill-card-num" aria-hidden="true">03</span>
+            </div>
+            <p class="skill-card-desc">Custom WordPress themes clients can manage themselves, with PostgreSQL where the data needs it.</p>
             <div class="skill-items">
-              <span class="skill-item"
-                ><svg
-                  class="skill-icon icon-github"
+                <span class="skill-item"><svg
+                  class="skill-icon icon-wordpress"
                   viewBox="0 0 32 32"
                   fill="none"
                   stroke="currentColor"
@@ -738,13 +693,34 @@
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <path
-                    d="M11 28v-5c-7 1-7-4-9-4m9 4c-7-2-8-10-4-14L7 3l7 3h4l7-3v6c4 4 3 12-4 14v5"
-                  /></svg
-                ><span>GitHub (Version Control)</span></span
-              >
-              <span class="skill-item"
-                ><svg
+                  <circle cx="16" cy="16" r="13" />
+                  <path d="m6 10 6 15 4-11 5 11 5-15M5 10h8m2 0h7" /></svg><span>WordPress</span></span>
+                <span class="skill-item"><svg class="skill-icon icon-elementor" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="13" /><path d="M11.5 10v12M16 10h5.5M16 16h5.5M16 22h5.5" /></svg><span>Elementor</span></span>
+                <span class="skill-item"><svg class="skill-icon icon-acf" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="22" height="7" rx="2" /><rect x="5" y="15" width="22" height="7" rx="2" /><path d="M9 26.5h14" /></svg><span>ACF</span></span>
+                <span class="skill-item"><svg class="skill-icon icon-headless" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4 4 10l12 6 12-6Z" /><path d="m4 16 12 6 12-6" /><path d="m4 22 12 6 12-6" /></svg><span>Headless CMS</span></span>
+                <span class="skill-item"><svg class="skill-icon icon-php" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="16" cy="16" rx="14" ry="9" /><path d="M8.5 20.5 10 11.5h3.5a2.2 2.2 0 0 1 0 4.4H9.3M18.5 20.5l1.5-9h3.5a2.2 2.2 0 0 1 0 4.4h-4.2" /></svg><span>PHP</span></span>
+                <span class="skill-item"><svg
+                  class="skill-icon icon-database"
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <ellipse cx="16" cy="7" rx="11" ry="4" />
+                  <path d="M5 7v18c0 6 22 6 22 0V7M5 16c0 6 22 6 22 0" /></svg><span>PostgreSQL</span></span>
+            </div>
+          </article>
+          <article class="skill-card skill-card--wide">
+            <div class="skill-card-head">
+              <h3 class="skill-card-title">Performance &amp; Workflow</h3>
+              <span class="skill-card-num" aria-hidden="true">04</span>
+            </div>
+            <p class="skill-card-desc">PageSpeed-driven tuning and solid SEO foundations, shipped and hosted end to end — Git, Vercel, cPanel and DNS.</p>
+            <div class="skill-items">
+                <span class="skill-item"><svg
                   class="skill-icon icon-speed"
                   viewBox="0 0 32 32"
                   fill="none"
@@ -757,11 +733,8 @@
                   <path
                     d="M4 25a14 14 0 1 1 24 0M16 5v3M6 10l3 3m17-3-3 3M3 20h4m18 0h4M16 20l6-6"
                   />
-                  <circle cx="16" cy="20" r="2" /></svg
-                ><span>PageSpeed Insights (Performance)</span></span
-              >
-              <span class="skill-item"
-                ><svg
+                  <circle cx="16" cy="20" r="2" /></svg><span>PageSpeed Insights</span></span>
+                <span class="skill-item"><svg
                   class="skill-icon icon-search"
                   viewBox="0 0 32 32"
                   fill="none"
@@ -772,36 +745,48 @@
                   aria-hidden="true"
                 >
                   <circle cx="13" cy="13" r="9" />
-                  <path d="m20 20 9 9M8 16l4-5 3 3 3-5" /></svg
-                ><span>SEO Optimization</span></span
-              >
+                  <path d="m20 20 9 9M8 16l4-5 3 3 3-5" /></svg><span>Technical SEO</span></span>
+                <span class="skill-item"><svg class="skill-icon icon-devices" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="20" height="14" rx="2" /><path d="M9 25h8M13 20v5" /><rect x="22" y="12" width="7" height="13" rx="1.5" /></svg><span>Cross-browser &amp; Responsive</span></span>
+                <span class="skill-item"><svg
+                  class="skill-icon icon-github"
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M11 28v-5c-7 1-7-4-9-4m9 4c-7-2-8-10-4-14L7 3l7 3h4l7-3v6c4 4 3 12-4 14v5"
+                  /></svg><span>Git &amp; GitHub</span></span>
+                <span class="skill-item"><svg class="skill-icon icon-deploy" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 24a6 6 0 0 1-.6-12A8 8 0 0 1 24 10.5 6 6 0 0 1 23 24" /><path d="M16 28V16m-4.5 4.5L16 16l4.5 4.5" /></svg><span>Vercel / Netlify</span></span>
+                <span class="skill-item"><svg class="skill-icon icon-server" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="24" height="9" rx="2" /><rect x="4" y="18" width="24" height="9" rx="2" /><path d="M9 9.5h.5M9 22.5h.5M15 9.5h9M15 22.5h9" /></svg><span>GoDaddy cPanel / Hostinger</span></span>
+                <span class="skill-item"><svg class="skill-icon icon-globe" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="13" /><path d="M3 16h26" /><path d="M16 3c-4.5 4-4.5 22 0 26c4.5-4 4.5-22 0-26Z" /></svg><span>Domains &amp; DNS</span></span>
             </div>
-            <div class="skill-group-title">What I've Done</div>
-            <div class="skill-items">
-              <span class="skill-item"
-                ><span>Built responsive landing pages</span></span
-              >
-              <span class="skill-item"
-                ><span>Optimized site performance</span></span
-              >
-              <span class="skill-item"
-                ><span
-                  >Developed &amp; deployed client websites with SEO &amp;
-                  performance optimization</span
-                ></span
-              >
-              <span class="skill-item"
-                ><span
-                  >Implemented animations &amp; interactions using animation
-                  libabries</span
-                ></span
-              >
-              <span class="skill-item"
-                ><span
-                  >Built reusable components &amp; scalable UI structures</span
-                ></span
-              >
+          </article>
+          <div class="skill-card skill-card--full practice">
+            <div class="skill-card-head">
+              <h3 class="skill-card-title">How I work</h3>
             </div>
+            <ul class="practice-list">
+              <li class="practice-item">
+                <span class="practice-title">Responsive by default</span>
+                <span class="practice-desc">Layouts that hold up from small phones to wide desktops.</span>
+              </li>
+              <li class="practice-item">
+                <span class="practice-title">Motion with purpose</span>
+                <span class="practice-desc">Animation that guides the eye instead of getting in the way.</span>
+              </li>
+              <li class="practice-item">
+                <span class="practice-title">Fast &amp; findable</span>
+                <span class="practice-desc">Performance and SEO built in from the first commit.</span>
+              </li>
+              <li class="practice-item">
+                <span class="practice-title">Built to scale</span>
+                <span class="practice-desc">Reusable components and a clean, predictable structure.</span>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
