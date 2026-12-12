@@ -34,6 +34,8 @@ reducedMotion.addEventListener('change', syncMotion);
 syncMotion();
 
 // Dialog: keyboard focus, Escape, backdrop closing, and scroll restoration.
+// The profile popup is commented out in index.html, so this only runs if it comes back.
+if (document.getElementById('modal')) {
 const overlay = document.getElementById('modal');
 const dialog = overlay.querySelector('.modal');
 const profileBody = dialog.querySelector('.modal-body');
@@ -74,6 +76,7 @@ document.addEventListener('keydown', event => {
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   }
 });
+}
 
 // Light filaments: the WebGL ribbon when Three.js is available, else a 2D canvas.
 (() => {

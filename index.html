@@ -17,6 +17,7 @@
     <meta name="theme-color" content="#050805" />
 
     <!-- Social sharing (Open Graph / LinkedIn / WhatsApp / Facebook) -->
+    <link rel="canonical" href="https://ghevaram.github.io/profile/" />
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Ghevaram Suthar" />
     <meta property="og:locale" content="en_IN" />
@@ -25,7 +26,8 @@
       property="og:description"
       content="Senior frontend developer building fast, responsive, animated websites with React, Next.js, GSAP and WordPress. Open to freelance and full-time work."
     />
-    <meta property="og:image" content="image.jpg" />
+    <meta property="og:image" content="https://ghevaram.github.io/profile/image.jpg" />
+    <meta property="og:url" content="https://ghevaram.github.io/profile/" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="700" />
     <meta property="og:image:height" content="400" />
@@ -40,7 +42,7 @@
       name="twitter:description"
       content="Senior frontend developer building fast, responsive, animated websites with React, Next.js, GSAP and WordPress."
     />
-    <meta name="twitter:image" content="image.jpg" />
+    <meta name="twitter:image" content="https://ghevaram.github.io/profile/image.jpg" />
     <meta name="twitter:image:alt" content="Ghevaram Suthar — Creative Web Developer" />
 
     <!-- Structured data: who this site is about, for search results -->
@@ -51,7 +53,8 @@
         "name": "Ghevaram Suthar",
         "jobTitle": "Senior Frontend Developer",
         "description": "Frontend developer building fast, responsive, animated websites with React, Next.js, GSAP and WordPress.",
-        "image": "image.jpg",
+        "image": "https://ghevaram.github.io/profile/image.jpg",
+        "url": "https://ghevaram.github.io/profile/",
         "address": { "@type": "PostalAddress", "addressLocality": "Pune", "addressRegion": "Maharashtra", "addressCountry": "IN" },
         "worksFor": { "@type": "Organization", "name": "Ink Media", "url": "https://inkmedia.in/" },
         "alumniOf": { "@type": "CollegeOrUniversity", "name": "Savitribai Phule Pune University" },
@@ -128,7 +131,7 @@
             />
           </svg>
         </button>
-        <button class="nav-cta" onclick="openModal()">Full Profile</button>
+        <a href="#contact" class="nav-cta">Let's Talk</a>
         <button
           class="nav-menu-toggle"
           id="navMenuToggle"
@@ -171,9 +174,7 @@
               pixel-perfect UI — currently based in Pune, Maharashtra.
             </p>
             <div class="hero-actions">
-              <button class="btn-primary" onclick="openModal()">
-                View Full Profile
-              </button>
+              <a href="#projects" class="btn-primary">View My Work</a>
               <a href="mailto:ghevaramsuthar123@gmail.com" class="btn-ghost"
                 >Email Me ↗</a
               >
@@ -872,7 +873,7 @@
       <span>Pune, Maharashtra, IN</span>
     </footer>
 
-    <!-- MODAL -->
+    <!-- Profile popup (education, certifications, training) — parked for now.
     <div
       class="modal-overlay"
       id="modal"
@@ -1005,6 +1006,7 @@
         </div>
       </div>
     </div>
+    -->
 
     <script defer src="vendor/three.min.js"></script>
     <script defer src="ribbon.js"></script>
