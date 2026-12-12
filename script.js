@@ -725,3 +725,6 @@ if (window.gsap) {
     if (!moving && !pointer) { settled = true; pieces.forEach((piece, index) => lean[index](0)); }
   });
 })();
+
+// Footer: keep the copyright year current.
+{ const year = document.getElementById('year'); if (year) year.textContent = new Date().getFullYear(); }
