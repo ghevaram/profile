@@ -554,3 +554,12 @@ nav { border-radius: var(--radius); }
   .practice-item:first-child { border-top: 0; padding-top: 10px; }
 }
 .skill-item.is-playing :is(.icon-trigger, .icon-deploy) { animation: icon-nudge 1.3s cubic-bezier(.45,0,.25,1) both; }
+
+/* Skills card 05: full width, heading and pitch on the left, tags on the right. */
+@media (min-width: 1001px) {
+  .skill-card--split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); grid-template-rows: auto 1fr; column-gap: 48px; align-items: start; }
+  .skill-card--split > .skill-card-head, .skill-card--split > .skill-card-desc { grid-column: 1; }
+  .skill-card--split > .skill-card-desc { margin-bottom: 0; }
+  .skill-card--split > .skill-items { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; align-self: center; }
+}
+.skill-item.is-playing :is(.icon-ai, .icon-uiux) { animation: icon-pop 1.2s cubic-bezier(.45,0,.25,1) both; }
