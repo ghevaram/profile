@@ -81,7 +81,7 @@ a.nav-cta, a.btn-primary { display: inline-flex; align-items: center; justify-co
 :root.light .icon-moon { display: block; }
 .motion-paused .icon-pause { display: none; }
 .motion-paused .icon-play { display: block; }
-/* Hero: open typography against a luminous ribbon and suspended glass. */
+/* Hero: open typography against a luminous background and suspended glass. */
 section { max-width: calc(var(--content-width) + 2 * var(--gutter)); margin: 0 auto; padding: 112px var(--gutter); position: relative; }
 .hero-viewport { display: flex; flex-direction: column; min-height: 100svh; }
 #hero { flex: 1; width: 100%; padding-top: clamp(116px, 17svh, 170px); padding-bottom: clamp(24px, 5svh, 54px); display: grid; grid-template-columns: 1.2fr .8fr; gap: 7%; align-items: center; }
@@ -128,11 +128,11 @@ section { max-width: calc(var(--content-width) + 2 * var(--gutter)); margin: 0 a
 #experience > .section-title { grid-column: 1; max-width: 300px; }
 .exp-grid { grid-column: 2; grid-row: 1 / span 2; position: relative; display: flex; flex-direction: column; gap: var(--card-gap); }
 .exp-grid::before { content: ""; position: absolute; left: -23px; top: 30px; bottom: 30px; width: 1px; background: linear-gradient(var(--accent), var(--border) 70%, transparent); opacity: .5; }
-.exp-item, .project-card::before, .skills-container > div, .contact-inner { background: var(--glass); border: 1px solid var(--border); border-top-color: var(--edge); border-radius: var(--radius); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.025); }
+.exp-item, .skills-container > div, .contact-inner { background: var(--glass); border: 1px solid var(--border); border-top-color: var(--edge); border-radius: var(--radius); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.025); }
 .exp-item { padding: var(--card-padding); position: relative; transition: border-color .3s; }
 .exp-item::before { content: ""; position: absolute; top: 31px; left: -27px; width: 7px; height: 7px; border-radius: 50%; background: var(--bg); border: 1px solid var(--accent); }
 .exp-item:first-child::before { background: var(--accent); box-shadow: 0 0 15px rgba(var(--accent-rgb), .35); }
-.exp-item:hover, .project-card:hover::before { border-color: rgba(var(--accent-rgb), .35); }
+.exp-item:hover { border-color: rgba(var(--accent-rgb), .35); }
 .exp-meta { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
 .exp-date { grid-column: 1; font-family: "DM Mono", monospace; font-size: 10px; color: var(--muted); }
 .exp-company { grid-column: 1; grid-row: 2; font-size: 14px; font-weight: 500; }
@@ -143,25 +143,10 @@ section { max-width: calc(var(--content-width) + 2 * var(--gutter)); margin: 0 a
 .exp-bullet { display: flex; gap: 10px; font-size: 12px; line-height: 1.75; color: var(--muted); }
 .exp-bullet::before { content: "↗"; color: var(--accent); flex-shrink: 0; }
 /* The glass is a separate plane so it can blur without flattening the text. */
-.project-card::before { content: ""; position: absolute; z-index: -1; inset: -1px; pointer-events: none; transform: translateZ(-1px); transition: border-color .3s; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .project-card { transform-style: preserve-3d; }
-  .project-card.is-tilting .project-name { transform: translateZ(22px); }
-  .project-card.is-tilting .project-desc { transform: translateZ(14px); }
-  .project-card.is-tilting .project-stack { transform: translateZ(10px); }
-  .project-card > :is(.project-name, .project-desc, .project-stack) { transition: transform var(--cta-transition); }
 }
 #projects, #skills { border-top: 1px solid var(--border); }
-.projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap); }
-.project-card { position: relative; z-index: 0; border: 1px solid transparent; padding: var(--card-padding); min-height: 345px; display: flex; flex-direction: column; transition: border-color .3s; }
-.project-num { font-family: "DM Mono", monospace; font-size: 10px; color: var(--muted); letter-spacing: .08em; margin-bottom: 43px; }
-.project-name { font-size: 23px; letter-spacing: -.035em; font-weight: 500; margin-bottom: 13px; }
-.project-desc { font-size: 13px; line-height: 1.8; color: var(--muted); margin-bottom: 23px; }
-.project-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 25px; }
 .stack-pill { font-family: "DM Mono", monospace; font-size: 9px; padding: 5px 8px; color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius); }
-.project-link { position: relative; margin-top: auto; width: fit-content; display: inline-flex; align-items: center; color: var(--accent); font-size: 12px; text-decoration: none; padding-block: 6px; transition: transform .25s; }
-.project-link::after { content: ""; position: absolute; inset: auto 0 2px; height: 1px; background: currentColor; opacity: .65; transform: scaleX(0); transform-origin: left; transition: transform var(--cta-transition); }
-.project-link:is(:hover, :focus-visible)::after { transform: scaleX(1); }
 /* Skills */
 .skills-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--card-gap); }
 .skills-container > div { padding: var(--card-padding); }
@@ -228,7 +213,6 @@ footer { width: calc(100% - 2 * var(--gutter)); max-width: var(--content-width);
   #hero { gap: 5%; }
   .stat-card { gap: 14px; }
   .stat-num { min-width: 80px; font-size: 44px; }
-  .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #experience { column-gap: 7%; grid-template-columns: .65fr 1.35fr; }
 }
 @media (max-width: 800px) {
@@ -278,10 +262,7 @@ footer { width: calc(100% - 2 * var(--gutter)); max-width: var(--content-width);
   .exp-date { font-size: 9px; }
   .exp-role { font-size: 22px; }
   .exp-desc, .exp-bullet { font-size: 12px; }
-  .projects-grid, .skills-container { grid-template-columns: 1fr; gap: var(--card-gap); }
-  .project-card { min-height: 310px; padding: var(--card-padding); }
-  .project-num { margin-bottom: 34px; }
-  .project-name { font-size: 25px; }
+  .skills-container { grid-template-columns: 1fr; gap: var(--card-gap); }
   #contact { padding-top: 0; padding-bottom: 45px; }
   .contact-big { font-size: 45px; }
   .contact-sub { font-size: 13px; }
@@ -323,7 +304,7 @@ footer { width: calc(100% - 2 * var(--gutter)); max-width: var(--content-width);
 .hero-right::before { display: none; }
 .hero-grid-line { display: none; }
 nav { border-radius: var(--radius); }
-.exp-item, .project-card::before, .skills-container > div, .contact-inner { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: var(--radius); }
+.exp-item, .skills-container > div, .contact-inner { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: var(--radius); }
 @media (width > 800px) {
   #hero { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12%; }
   .hero-name { font-size: clamp(64px, 7.2vw, 104px); }
@@ -406,48 +387,19 @@ nav { border-radius: var(--radius); }
 
 /* Compact project grid: content defines card height, with no empty spacer. */
 #projects { padding-block: 36px; }
-#projects > .section-title { margin-bottom: 22px; }
-.projects-grid { gap: var(--card-gap); }
-.project-card { min-height: 0; padding: var(--card-padding); }
-.project-num { position: absolute; top: calc(var(--card-padding) + 3px); right: var(--card-padding); margin: 0; }
-.project-name { padding-right: 46px; margin-bottom: 9px; font-size: 21px; line-height: 1.2; }
-.project-desc { margin-bottom: 12px; font-size: 13px; line-height: 1.55; }
-.project-stack { gap: 5px; margin-bottom: 10px; }
+#projects .section-title { margin-bottom: 22px; }
 .stack-pill { padding: 3px 7px; }
-.project-link { padding-block: 5px; }
 @media (min-width: 960px) {
-  .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 960px) and (max-height: 800px) {
   #projects { padding-block: 24px; }
-  #projects > .section-title { font-size: 40px; margin-bottom: 18px; }
+  #projects .section-title { font-size: 40px; margin-bottom: 18px; }
 }
 @media (max-width: 580px) {
   #projects { padding-block: 40px; }
-  .project-name { font-size: 21px; }
 }
 
-/* The whole project card is the link: its anchor stretches over the card, so
-   hovering or clicking anywhere on it works. Anchors here must stay untransformed
-   and unfiltered, or the stretched area would collapse back to the anchor. */
-.project-link, .project-card .btn-ghost { position: static; }
-.project-link::before, .project-card .btn-ghost::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius); }
-.project-link::after { display: none; }
-.project-link { background: linear-gradient(currentColor, currentColor) 0 calc(100% - 2px) / 0 1px no-repeat; transition: background-size var(--cta-transition); }
-.project-card:hover .project-link, .project-link:focus-visible { background-size: 100% 1px; }
-.project-card .btn-ghost { backdrop-filter: none; -webkit-backdrop-filter: none; }
-.project-card .btn-ghost:hover { transform: none; }
-.project-card:hover .btn-ghost { border-color: var(--accent); background: rgba(var(--accent-rgb), .08); }
-.project-card > :is(.project-num, .project-name, .project-desc, .project-stack) { pointer-events: none; }
-.project-card::before { transition: border-color .35s, background .35s, box-shadow .35s; }
-.project-card:hover::before, .project-card:has(a:focus-visible)::before { border-color: rgba(var(--accent-rgb), .45); background: linear-gradient(140deg, rgba(var(--accent-rgb), .10), transparent 62%), var(--glass); box-shadow: var(--shadow), 0 0 34px rgba(var(--accent-rgb), .10), inset 0 1px 0 rgba(255,255,255,.04); }
-.project-card > .project-name { transition: transform var(--cta-transition), color .35s; }
-.project-num { transition: color .35s; }
-.project-card:hover :is(.project-name, .project-num) { color: var(--accent); }
-.project-card:hover .stack-pill { border-color: rgba(var(--accent-rgb), .3); }
 .stack-pill { transition: border-color .35s; }
-.project-card a:focus-visible { outline: none; }
-.project-card:has(a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius); }
 
 /* Tech strip icons: drawn in once, the first time the strip is on screen. */
 .marquee-label { display: inline-flex; align-items: center; gap: 11px; }
@@ -470,16 +422,14 @@ nav { border-radius: var(--radius); }
 /* Performance: below the hero the ribbon is already rendered out of focus, so
    blurring it again behind every card only costs frames. These panels keep
    their glass tint and lose the live backdrop blur. */
-.exp-item, .project-card::before, .skills-container > div, .contact-inner { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.exp-item, .skills-container > div, .contact-inner { backdrop-filter: none; -webkit-backdrop-filter: none; }
 :root { --glass-panel: rgba(20, 30, 13, .62); }
 :root.light { --glass-panel: rgba(251, 253, 242, .66); }
 .exp-item, .skills-container > div { background: var(--glass-panel); }
-.project-card::before { background: var(--glass-panel); }
-.project-card:hover::before, .project-card:has(a:focus-visible)::before { background: linear-gradient(140deg, rgba(var(--accent-rgb), .10), transparent 62%), var(--glass-panel); }
 .contact-inner { background: radial-gradient(ellipse at 50% 110%, rgba(var(--accent-rgb), .1), transparent 70%), var(--glass-panel); }
 .hero-tag, .btn-ghost { backdrop-filter: none; -webkit-backdrop-filter: none; }
 .btn-ghost, .hero-tag { background: var(--glass-panel); }
-.project-card:hover .btn-ghost, .btn-ghost:hover { background: rgba(var(--accent-rgb), .08); }
+.btn-ghost:hover { background: rgba(var(--accent-rgb), .08); }
 
 /* Two roles at one company: a short timeline inside the experience card. */
 .exp-roles { position: relative; display: grid; gap: 12px; margin-bottom: 16px; padding-left: 20px; }
@@ -500,9 +450,9 @@ nav { border-radius: var(--radius); }
 .type-caret { display: inline-block; width: 0; height: 1.1em; margin-left: 2px; vertical-align: -.18em; box-shadow: 1px 0 0 .5px var(--accent); animation: caret-blink 1s steps(1) infinite; }
 @keyframes caret-blink { 50% { opacity: 0; } }
 .motion-paused .type-caret { display: none; }
-.cursor-ring { position: fixed; top: 0; left: 0; z-index: 400; width: 30px; height: 30px; margin: -15px 0 0 -15px; border: 1px solid rgba(var(--accent-rgb), .55); border-radius: 50%; pointer-events: none; opacity: 0; scale: .6; transition: opacity .3s, scale .35s cubic-bezier(.22, 1, .36, 1), background .3s, border-color .3s; }
-.cursor-ring.is-visible { opacity: 1; scale: 1; }
-.cursor-ring.is-active { scale: 1.7; background: rgba(var(--accent-rgb), .08); border-color: rgba(var(--accent-rgb), .8); }
+.cursor-ring { position: fixed; top: 0; left: 0; z-index: 400; display: grid; place-items: center; width: 18px; height: 18px; margin: -9px 0 0 -9px; overflow: hidden; border: 1px solid rgba(var(--accent-rgb), .55); border-radius: 99px; pointer-events: none; opacity: 0; transition: opacity .3s, background .3s, border-color .3s, width .4s cubic-bezier(.22, 1, .36, 1), height .4s cubic-bezier(.22, 1, .36, 1), margin .4s cubic-bezier(.22, 1, .36, 1); }
+.cursor-ring.is-visible { opacity: 1; }
+.cursor-ring.is-active { width: 36px; height: 36px; margin: -18px 0 0 -18px; background: rgba(var(--accent-rgb), .08); border-color: rgba(var(--accent-rgb), .8); }
 @media (prefers-reduced-motion: reduce) { .cursor-ring { display: none; } }
 
 /* Hero name hover: --h (0–1, set per letter by script.js). The fill clears
@@ -563,3 +513,250 @@ nav { border-radius: var(--radius); }
   .skill-card--split > .skill-items { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; align-self: center; }
 }
 .skill-item.is-playing :is(.icon-ai, .icon-uiux) { animation: icon-pop 1.2s cubic-bezier(.45,0,.25,1) both; }
+
+/* Hero visual, drawn by hero.js around .hero-slot in these colours. The canvas is
+   fixed behind the whole page and a little larger than the screen, so its blur
+   never shows an edge. Once the hero is scrolled away hero.js blurs it by
+   --visual-blur and dims it to --visual-opacity. */
+:root { --visual: #c9f277; --visual-deep: #16260b; --visual-blur: 22; --visual-opacity: .34; }
+:root.light { --visual: #6f9f35; --visual-deep: #2f5212; --visual-opacity: .24; }
+.hero-viewport { position: relative; isolation: isolate; overflow: clip; }
+#light-trails { position: absolute; inset: -60px; width: calc(100% + 120px); height: calc(100lvh + 120px); }
+#hero { position: relative; }
+.hero-slot { position: absolute; z-index: -1; inset: 90px 0 0 46%; pointer-events: none; }
+@media (min-width: 1101px) { .hero-slot { inset: 90px 10% 0 40%; } }
+.hero-right { background: linear-gradient(135deg, rgba(140,174,65,.13), transparent 75%), rgba(13,21,9,.72); }
+:root.light .hero-right { background: linear-gradient(135deg, rgba(255,255,255,.2), transparent), rgba(249,252,241,.8); }
+@media (max-width: 800px) { .hero-slot { position: relative; inset: auto; height: clamp(280px, 74vw, 560px); } }
+
+/* Floating interface parts around the hero panel. */
+.hero-slot .hero-parts { display: none; }
+html.hero-parts .hero-parts { display: block; position: absolute; inset: 0; perspective: 900px; }
+.part { --depth: 40; position: absolute; display: flex; align-items: center; gap: 10px; border: 1px solid var(--border); border-top-color: var(--edge); border-radius: 16px; background: linear-gradient(140deg, rgba(var(--accent-rgb), .16), transparent 70%), var(--glass-strong); box-shadow: var(--shadow), 0 0 40px rgba(var(--accent-rgb), .07); transform: translate3d(calc(var(--px, 0) * var(--depth) * -1px), calc(var(--py, 0) * var(--depth) * -1px), 0) rotateX(12deg) rotateY(-20deg) rotateZ(var(--tilt, 0deg)); animation: part-float 7s ease-in-out infinite alternate; }
+@keyframes part-float { from { translate: 0 -7px; } to { translate: 0 9px; } }
+.motion-paused .part { animation-play-state: paused; }
+.part i { font-style: normal; }
+.part-code { gap: 0; white-space: pre; left: 0; top: 17%; padding: 16px 22px; font: 500 17px "DM Mono", monospace; --depth: 60; --tilt: -4deg; }
+.part-code i { color: var(--accent3); } .part-code b { font-weight: 500; color: var(--accent); }
+.part-type { left: 8%; top: 38%; width: 116px; height: 116px; justify-content: center; font-size: 58px; font-weight: 600; letter-spacing: -.05em; --depth: 30; --tilt: 5deg; animation-delay: -3s; }
+.part-toggle { left: 13%; top: 65%; width: 104px; height: 56px; border-radius: 28px; background: var(--accent); --depth: 70; --tilt: -7deg; animation-delay: -5s; }
+.part-toggle::after { content: ""; position: absolute; right: 6px; width: 42px; height: 42px; border-radius: 50%; background: var(--button-text); }
+.part-button { left: 46%; top: 5%; padding: 19px 32px; border-radius: 40px; background: var(--accent); color: var(--button-text); font-size: 19px; font-weight: 600; --depth: 80; --tilt: 3deg; animation-delay: -2s; }
+.part-button svg { position: absolute; right: -10px; bottom: -22px; width: 40px; fill: var(--text); stroke: var(--bg); stroke-width: 1.5; }
+.part-colours { right: -6%; top: 6%; padding: 16px 18px; --depth: 45; --tilt: 6deg; animation-delay: -4s; }
+.part-colours i { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); }
+.part-colours i:nth-child(2) { background: var(--accent3); opacity: .7; } .part-colours i:nth-child(3) { background: none; border: 2px solid var(--accent); }
+.part-slider { left: 30%; bottom: 7%; width: 220px; height: 58px; --depth: 55; --tilt: -3deg; animation-delay: -1s; }
+.part-slider::before { content: ""; position: absolute; inset: 26px 24px; border-radius: 3px; background: linear-gradient(90deg, var(--accent) 62%, var(--border) 62%); }
+.part-slider::after { content: ""; position: absolute; left: 60%; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); }
+.part-grid { right: 4%; bottom: 4%; width: 132px; height: 96px; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; --depth: 35; --tilt: 5deg; animation-delay: -6s; }
+.part-grid i { height: 100%; border-radius: 6px; background: rgba(var(--accent-rgb), .3); } .part-grid i:first-child { grid-column: 1 / -1; background: rgba(var(--accent-rgb), .7); }
+@media (max-width: 800px) {
+  .part-code { top: 8%; } .part-type { left: 4%; top: 36%; } .part-toggle { left: 6%; top: 80%; }
+  .part-button { left: auto; right: 6%; top: 34%; } .part-colours { right: 0; top: 4%; } .part-slider { left: 36%; bottom: 4%; width: 200px; } .part-grid { display: none; }
+}
+
+/* Between phone and laptop there is no room beside the panel, only above and below. */
+@media (min-width: 801px) and (max-width: 1100px) {
+  .part-type, .part-toggle { display: none; }
+  .part-code { top: 15%; } .part-button { left: 48%; top: 4%; } .part-colours { right: 6%; top: 15%; }
+  .part-slider { left: 14%; bottom: 8%; } .part-grid { right: 8%; bottom: 5%; }
+}
+/* Short laptop screens: smaller parts, clear of the panel. */
+@media (min-width: 1101px) and (max-height: 800px) {
+  .part { scale: .78; }
+  .part-code { left: -5%; } .part-button { top: 2%; } .part-colours { top: 1%; }
+  .part-slider { bottom: 1%; } .part-grid { bottom: -3%; scale: .62; }
+}
+
+/* Particle sculpture (particles.js): an open stage lit from above, with the
+   stats as a low glass bar underneath it. */
+.hero-sculpture { --muted: #b9c2b3; --visual-opacity: .5; --visual-deep: #0c1a08; --visual-blue: #5aa9ff; --visual-aqua: #5fe0c4; --visual-white: #f4fbf2; }
+.hero-sculpture.light { --muted: #4a5745; --visual: #5f9427; --visual-deep: #1f3a0c; --visual-blue: #2468c4; --visual-aqua: #14907c; --visual-white: #86b3bd; --visual-opacity: .42; }
+.hero-sculpture .hero-viewport::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: radial-gradient(ellipse 13% 34% at 70% 0, rgba(214, 255, 160, .17), transparent), radial-gradient(ellipse 46% 88% at 70% -6%, rgba(118, 176, 52, .29), rgba(72, 120, 34, .13) 55%, transparent 78%); }
+.hero-sculpture.light .hero-viewport::before { background: radial-gradient(ellipse 46% 88% at 70% -6%, rgba(255, 255, 240, .4), rgba(170, 205, 120, .2) 55%, transparent 78%); }
+@media (min-width: 801px) {
+  .hero-sculpture .hero-slot { inset: 96px 2% 205px 43%; }
+  .hero-sculpture .hero-right { align-self: end; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 16px 24px 18px; }
+  .hero-sculpture .availability-badge { grid-column: 1 / -1; padding-bottom: 13px; }
+  .hero-sculpture .stat-card, .hero-sculpture .stat-card:last-child { display: block; padding: 15px 14px 0 0; border: 0; }
+  .hero-sculpture .stat-num { font-size: 38px; margin-bottom: 8px; }
+  .hero-sculpture .stat-label { line-height: 1.5; }
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  .hero-sculpture #hero { row-gap: 40px; }
+  .hero-sculpture .hero-right { grid-column: 1 / -1; }
+  .hero-sculpture .hero-slot { inset: 100px 0 230px 44%; }
+}
+
+/* Open space in each section where the particles gather into a shape. */
+.shape-slot { display: none; pointer-events: none; }
+.hero-sculpture .shape-slot { display: block; position: absolute; right: var(--gutter); }
+.hero-sculpture .career .shape-slot { position: static; height: min(290px, 34vh); margin-top: 26px; }
+.hero-sculpture .shape-slot--phone { display: none; }
+@media (min-width: 801px) {
+  .hero-sculpture #projects .shape-slot { top: 96px; width: 26%; height: min(280px, 20vw); }
+  .hero-sculpture #skills > .shape-slot { top: 42px; width: 40%; height: 205px; }
+  .hero-sculpture #contact > .shape-slot { top: 60px; width: 20%; height: 360px; }
+}
+@media (min-width: 801px) and (max-width: 1100px) { .hero-sculpture #projects .shape-slot { top: 22px; width: 34%; height: 124px; } }
+/* Phones have no space beside the text, so the shape opens the section. */
+@media (max-width: 800px) {
+  .hero-sculpture :is(section, .work-stage) > .shape-slot { display: block; position: static; width: auto; height: 190px; margin-bottom: 18px; }
+}
+
+/* Job list beside the experience cards. */
+#experience { grid-template-rows: max-content max-content 1fr; }
+.exp-grid { grid-row: 1 / span 3; }
+.career { grid-column: 1; position: sticky; top: 120px; border-top: 1px solid var(--border); }
+.career-row { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--border); color: var(--muted); text-decoration: none; transition: color .35s, padding-left var(--cta-transition); }
+.career-row::before { content: ""; position: absolute; left: 0; top: 50%; width: 7px; height: 7px; margin-top: -3px; border-radius: 50%; background: var(--accent); scale: 0; transition: scale var(--cta-transition); }
+.career-name { font-size: 14px; font-weight: 500; }
+.career-years { font-family: "DM Mono", monospace; font-size: 10px; white-space: nowrap; }
+.career-row:hover, .career-row.is-current { color: var(--text); }
+.career-row.is-current { padding-left: 20px; }
+.career-row.is-current::before { scale: 1; }
+@media (max-width: 800px) { .career { display: none; } }
+
+/* Selected work: the screenshot is the card. One lead project, then pairs. */
+.projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(44px, 5vw, 76px) clamp(20px, 2.6vw, 40px); }
+.project-card { position: relative; min-width: 0; }
+.project-shot { position: relative; }
+.shot-frame { overflow: hidden; border-radius: 14px; box-shadow: 0 0 0 1px var(--border); }
+.shot-desktop { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.shot-phone { position: absolute; right: 5%; bottom: -5%; width: 17%; height: auto; aspect-ratio: 9 / 18.5; object-fit: cover; object-position: top; border-radius: clamp(9px, 1.1vw, 18px); border: clamp(3px, .35vw, 5px) solid #0a0a0b; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); transition: transform var(--cta-transition); }
+:root.light .shot-phone { box-shadow: 0 18px 40px rgba(58, 80, 34, .2); }
+.project-body { padding-top: clamp(24px, 2.6vw, 34px); }
+.project-name { font-size: 23px; font-weight: 500; line-height: 1.15; letter-spacing: -.035em; }
+.project-desc { max-width: 56ch; margin-top: 10px; font-size: 14px; line-height: 1.7; color: var(--muted); text-wrap: pretty; }
+.project-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+/* No transform or position here: the link's ::before has to cover the whole card. */
+.project-link { display: inline-block; margin-top: 18px; padding: 9px 16px; border-radius: 10px; font-size: 13px; font-weight: 500; line-height: 1.2; color: var(--text); background: var(--surface2); border: 1px solid var(--border); border-top-color: var(--edge); text-decoration: none; transition: border-color .25s; }
+/* The link stretches over its whole card, so clicking the screenshot works too. */
+.project-link::before { content: ""; position: absolute; inset: 0; z-index: 1; }
+.project-link:focus-visible { outline: none; }
+.project-card:has(.project-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 8px; border-radius: 14px; }
+.project-card--lead, .project-card--more { grid-column: 1 / -1; }
+.project-card--more { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px 5%; padding: var(--card-padding) 0; border-top: 1px solid var(--border); }
+.project-card--more .project-desc { margin-top: 0; }
+@media (min-width: 901px) {
+  .project-card--lead { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); align-items: end; gap: 11%; }
+  .project-card--lead .shot-phone { right: -13.6%; width: 14.5%; }
+  .project-card--lead .project-body { padding: 0; }
+}
+/* On small screens the phone would cover the headline in the lead screenshot. */
+@media (max-width: 900px) { .project-card--lead .shot-phone { display: none; } }
+@media (max-width: 680px) {
+  .projects-grid, .project-card--more { grid-template-columns: minmax(0, 1fr); }
+  .project-card--more { justify-items: start; }
+  .shot-phone { width: 20%; }
+}
+
+/* Small text that sits straight on the background, with no panel under it, is a
+   shade stronger so it stays readable when the strip passes behind. */
+:root { --open-text: #dde2d4; }
+:root.light { --open-text: #35422f; }
+.career, .project-card, footer { --muted: var(--open-text); }
+:root.light :is(.section-label, .project-card) { --accent: #2f4a14; }
+
+/* Project hover: the screenshot lifts with a green glow, the phone lifts
+   off it, the other projects step back, and the pointer ring turns into a
+   "View live site" label (script.js). Keyboard focus gets the same treatment. */
+.shot-frame, .shot-desktop, .shot-phone { transition: transform .8s cubic-bezier(.22, 1, .36, 1), box-shadow .5s; }
+.project-shot, .project-body { transition: opacity .45s; }
+.project-name { transition: color .35s; }
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover .shot-desktop { transform: scale(1.018); }
+  .project-card:hover .shot-frame { transform: translateY(-8px); box-shadow: 0 0 0 1px rgba(var(--accent-rgb), .7), 0 24px 70px -12px rgba(var(--accent-rgb), .3); }
+  .project-card:hover .shot-phone { transform: translateY(-24px) rotate(2.5deg) scale(1.05); box-shadow: 0 34px 60px rgba(0, 0, 0, .5); }
+  :root.light .project-card:hover .shot-phone { box-shadow: 0 34px 60px rgba(40, 58, 22, .32); }
+  .project-card:has(.project-link):hover .project-name { color: var(--accent); }
+  .project-card:hover .project-link { border-color: var(--accent); }
+  .projects-grid:has(.project-link:hover) .project-card:not(:hover) > * { opacity: .45; }
+}
+.project-card:has(.project-link:focus-visible) .shot-frame { transform: translateY(-8px); }
+.project-card:has(.project-link:focus-visible) .project-link { border-color: var(--accent); }
+.project-card--more > * { transition: opacity .45s; }
+.cursor-ring span { font-size: 13px; font-weight: 600; white-space: nowrap; color: var(--text); opacity: 0; transition: opacity .2s; }
+.cursor-ring.is-label { width: 132px; height: 38px; margin: 22px 0 0 -66px; background: var(--label-glass); border-color: var(--label-rim); -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5); box-shadow: 0 10px 28px rgba(0, 0, 0, .22), inset 0 1px 0 var(--label-rim); }
+:root { --label-glass: rgba(14, 22, 14, .64); --label-rim: rgba(236, 255, 216, .34); }
+:root.light { --label-glass: rgba(250, 253, 244, .7); --label-rim: rgba(255, 255, 255, .95); }
+.cursor-ring.is-label span { opacity: 1; transition-delay: .12s; }
+@media (prefers-reduced-motion: reduce) {
+  .project-card:hover :is(.shot-frame, .shot-desktop, .shot-phone) { transform: none; }
+}
+
+/* Once the page scrolls, the header gets its own frosted backing, so bright
+   screenshots and headings no longer smear through it. The page also fades out
+   above it, instead of showing cut-off in the gap at the top. */
+:root { --nav-bg: rgba(10, 16, 8, .8); }
+:root.light { --nav-bg: rgba(244, 247, 236, .84); }
+nav.is-scrolled { background: var(--nav-bg); -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%); box-shadow: 0 14px 40px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .03); }
+:root.light nav.is-scrolled { box-shadow: 0 14px 40px rgba(58, 80, 34, .12); }
+nav.is-scrolled .nav-links > a:not(.active, :hover) { color: var(--open-text); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: 72px; z-index: 90; pointer-events: none; background: linear-gradient(var(--bg) 20%, transparent); opacity: 0; transition: opacity .3s; }
+body:has(nav.is-scrolled)::before { opacity: .92; }
+
+/* The hero visual passes right behind the tech strip. */
+:root.light .marquee-wrap { background: rgba(244, 247, 236, .84); }
+:root.light :is(.hero-right, .marquee-wrap) { --muted: var(--open-text); }
+
+/* Selected work spiral: the section stays on screen while its projects turn
+   past on a spiral, in from the lower right and out to the upper left. Set by
+   script.js; without it (reduced motion, very short screens) the grid stays. */
+.work-count { display: none; }
+:root { --card-bg: rgba(15, 23, 12, .93); }
+:root.light { --card-bg: rgba(249, 251, 243, .94); }
+.work-spiral #projects { height: calc(100svh + var(--work-steps) * 78svh); max-width: none; padding: 0; scroll-margin-top: -120px; }
+.work-spiral .work-stage { --card: min(44vw, 66svh, 700px); position: sticky; top: 0; height: 100svh; overflow: clip; }
+.work-spiral :is(.work-stage > .section-label, #projects .section-title, .work-count) { position: absolute; z-index: 1; margin: 0; left: max(var(--gutter), 50vw - var(--content-width) / 2); }
+.work-spiral #projects .section-label { top: 118px; }
+.work-spiral #projects .section-title { top: 146px; }
+.work-spiral #projects .work-count { display: block; top: 118px; left: auto; right: max(var(--gutter), 50vw - var(--content-width) / 2); font-family: "DM Mono", monospace; font-size: 11px; letter-spacing: .1em; color: var(--open-text); }
+.work-spiral.hero-sculpture #projects .shape-slot { display: block; position: absolute; top: 4svh; left: 50%; right: auto; width: 130svh; height: 100svh; margin: 0; translate: -50% 0; }
+.work-spiral .projects-grid { position: absolute; inset: 0; display: block; perspective: 1500px; perspective-origin: 50% 50%; }
+.work-spiral .project-card { position: absolute; left: 50%; top: 58%; display: block; width: var(--card); margin-left: calc(var(--card) / -2); padding: 12px; background: var(--card-bg); border: 1px solid var(--border); border-top-color: var(--edge); border-radius: 20px; box-shadow: var(--shadow); will-change: transform, opacity; }
+.work-spiral .project-card:not(.is-front) { cursor: pointer; }
+.work-spiral .project-card:not(.is-front) :is(a, .btn-ghost) { pointer-events: none; }
+.work-spiral .project-card .shot-phone { display: block; right: 4%; bottom: -5%; width: 16%; }
+.work-spiral .project-card--lead .shot-phone { right: -7%; bottom: -25%; width: 14%; }   /* clear of the headline */
+.work-spiral .project-card .project-body { padding: 20px 12px 10px; }
+.work-spiral .project-card .project-desc { margin-top: 8px; line-height: 1.6; }
+.work-spiral .project-card .project-stack { margin-top: 12px; }
+.work-spiral .project-card .project-link { margin-top: 12px; }
+.work-spiral .project-card--more { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; aspect-ratio: 1.25; text-align: center; }
+.work-spiral .project-card--more .project-name { font-size: 34px; }
+@media (hover: hover) and (pointer: fine) {
+  .work-spiral .project-card:hover .shot-frame { transform: none; }
+  .work-spiral .projects-grid:has(.project-link:hover) .project-card:not(:hover) > * { opacity: 1; }
+}
+@media (max-width: 800px) {
+  .work-spiral #projects { scroll-margin-top: -88px; }
+  .work-spiral .work-stage { --card: min(84vw, 62svh, 520px); }
+  .work-spiral #projects :is(.section-label, .work-count) { top: 100px; }
+  .work-spiral #projects .section-title { top: 122px; }
+  .work-spiral .project-card { top: 58%; }
+  .work-spiral.hero-sculpture #projects .shape-slot { top: 32svh; width: 66svh; height: 52svh; }
+}
+@media (min-width: 801px) and (max-height: 800px) {
+  .work-spiral .work-stage { --card: min(44vw, 62svh); }
+  .work-spiral #projects :is(.section-label, .work-count) { top: 108px; }
+  .work-spiral #projects .section-title { top: 128px; font-size: 36px; }
+  .work-spiral .project-card { top: 59.5%; }
+}
+@media (min-width: 801px) and (max-width: 1100px) and (min-height: 801px) { .work-spiral .work-stage { --card: min(58vw, 60svh); } }
+@media (max-width: 800px) { .work-spiral .project-card--lead .shot-phone { display: none; } }
+/* Glass: the particles show through softly blurred, and light catches the top edge and corner. */
+.work-spiral { --card-glass: linear-gradient(150deg, rgba(236, 255, 216, .17), rgba(200, 235, 190, .05) 38%, rgba(160, 210, 200, .09)), rgba(12, 20, 13, .34); --card-rim: rgba(236, 255, 216, .24); --card-shine: rgba(244, 255, 232, .5); }
+.work-spiral.light { --card-glass: linear-gradient(150deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .26) 40%, rgba(255, 255, 255, .46)), rgba(247, 251, 240, .22); --card-rim: rgba(255, 255, 255, .85); --card-shine: #fff; }
+.work-spiral .project-card { background: var(--card-glass); border-color: var(--card-rim); border-top-color: var(--card-shine); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5); box-shadow: 0 24px 60px rgba(0, 0, 0, .24), inset 0 1px 0 var(--card-rim), inset 0 0 28px rgba(236, 255, 216, .05); }
+.work-spiral .project-card.is-away { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.work-spiral.light .project-card { box-shadow: 0 24px 60px rgba(58, 80, 34, .16), inset 0 1px 0 #fff; }
+/* With a mouse the "View live site" label says it, so the link shows no button. It still
+   covers the card, and stays there for keyboards and screen readers. */
+@media (hover: hover) and (pointer: fine) {
+  .work-spiral .project-card .project-link { display: block; margin: 0; padding: 0; border: 0; background: none; font-size: 0; line-height: 0; }
+  .work-spiral .project-card:not(.project-card--more) .project-body { padding-bottom: 14px; }
+}
+@media (max-width: 800px) and (max-height: 760px) { .work-spiral .project-card { top: 62.5%; } }   /* clear of the title */
+@media (min-width: 581px) and (max-width: 800px) { .work-spiral #projects { scroll-margin-top: -120px; } }

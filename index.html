@@ -180,6 +180,19 @@
               >
             </div>
           </div>
+          <div class="hero-slot" aria-hidden="true">
+            <div class="hero-parts">
+              <span class="part part-code"><i>&lt;</i>Hero<b> animate</b><i> /&gt;</i></span>
+              <span class="part part-type">Aa</span>
+              <span class="part part-button">View work
+                <svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" /></svg>
+              </span>
+              <span class="part part-toggle"></span>
+              <span class="part part-colours"><i></i><i></i><i></i></span>
+              <span class="part part-slider"></span>
+              <span class="part part-grid"><i></i><i></i><i></i></span>
+            </div>
+          </div>
           <div class="hero-right">
             <div class="availability-badge">
               <span class="dot-pulse"></span>
@@ -284,10 +297,17 @@
 
       <!-- EXPERIENCE -->
       <section id="experience">
+        <div class="shape-slot shape-slot--phone" data-shape="briefcase" aria-hidden="true"></div>
         <div class="section-label">Experience</div>
         <h2 class="section-title">Where I've worked</h2>
+        <div class="career">
+          <a class="career-row" href="#job-ink"><span class="career-name">Ink Media</span><span class="career-years">2024 — Present</span></a>
+          <a class="career-row" href="#job-freelance"><span class="career-name">Self-Employed</span><span class="career-years">2024 — Present</span></a>
+          <a class="career-row" href="#job-smartnet"><span class="career-name">Smartnet Software</span><span class="career-years">2023 — 2024</span></a>
+          <div class="shape-slot" data-shape="briefcase" aria-hidden="true"></div>
+        </div>
         <div class="exp-grid">
-          <div class="exp-item reveal-item">
+          <div class="exp-item reveal-item" id="job-ink">
             <div class="exp-meta">
               <div class="exp-date">Feb 2024 — Present</div>
               <div class="exp-company">Ink Media</div>
@@ -325,7 +345,7 @@
               </div>
             </div>
           </div>
-          <div class="exp-item reveal-item">
+          <div class="exp-item reveal-item" id="job-freelance">
             <div class="exp-meta">
               <div class="exp-date">Jan 2024 — Present</div>
               <div class="exp-company">Self-Employed</div>
@@ -353,7 +373,7 @@
               </div>
             </div>
           </div>
-          <div class="exp-item reveal-item">
+          <div class="exp-item reveal-item" id="job-smartnet">
             <div class="exp-meta">
               <div class="exp-date">Jun 2023 — Feb 2024</div>
               <div class="exp-company">Smartnet Software</div>
@@ -386,12 +406,19 @@
 
       <!-- PROJECTS -->
       <section id="projects">
+        <!-- Stays on screen while the projects turn past (script.js, "Selected work spiral"). -->
+        <div class="work-stage">
+        <div class="shape-slot" data-shape="page" aria-hidden="true"></div>
         <div class="section-label">Projects</div>
         <h2 class="section-title">Selected work</h2>
         <div class="projects-grid">
-          <div class="project-card reveal-item">
-            <div class="project-num">01</div>
-            <div class="project-name">Ink Media Studio</div>
+          <article class="project-card project-card--lead reveal-item">
+            <div class="project-shot">
+              <div class="shot-frame"><img class="shot-desktop" src="images/work/studio.webp" srcset="images/work/studio-960.webp 960w, images/work/studio.webp 1440w" sizes="(max-width: 800px) 84vw, 60vw" width="1440" height="900" alt="Ink Media Studio home page, with the headline “Websites built to make ambitious brands impossible to ignore”" loading="lazy" decoding="async" /></div>
+              <img class="shot-phone" src="images/work/studio-mobile.webp" width="420" height="909" alt="" loading="lazy" decoding="async" />
+            </div>
+            <div class="project-body">
+            <h3 class="project-name">Ink Media Studio</h3>
             <div class="project-desc">
               Built the studio site in Next.js with GSAP motion and a Three.js /
               WebGL scene for an immersive, interactive experience.
@@ -409,10 +436,14 @@
               class="project-link"
               >Live Site →</a
             >
-          </div>
-          <div class="project-card reveal-item">
-            <div class="project-num">02</div>
-            <div class="project-name">Buldhana Sainik School</div>
+            </div>
+          </article>
+          <article class="project-card reveal-item">
+            <div class="project-shot">
+              <div class="shot-frame"><img class="shot-desktop" src="images/work/sainik.webp" srcset="images/work/sainik-960.webp 960w, images/work/sainik.webp 1440w" sizes="(max-width: 800px) 84vw, 60vw" width="1440" height="900" alt="Buldhana Sainik School home page, with a photo of the campus behind the school name" loading="lazy" decoding="async" /></div>
+            </div>
+            <div class="project-body">
+            <h3 class="project-name">Buldhana Sainik School</h3>
             <div class="project-desc">
               Built the school's website on WordPress and Elementor, with
               announcements and enquiry forms staff can update themselves.
@@ -429,10 +460,15 @@
               class="project-link"
               >Live Site →</a
             >
-          </div>
-          <div class="project-card reveal-item">
-            <div class="project-num">03</div>
-            <div class="project-name">GM Modular</div>
+            </div>
+          </article>
+          <article class="project-card reveal-item">
+            <div class="project-shot">
+              <div class="shot-frame"><img class="shot-desktop" src="images/work/gm.webp" srcset="images/work/gm-960.webp 960w, images/work/gm.webp 1440w" sizes="(max-width: 800px) 84vw, 60vw" width="1440" height="900" alt="GM Modular home page, with a product banner for the Duet power bank" loading="lazy" decoding="async" /></div>
+              <img class="shot-phone" src="images/work/gm-mobile.webp" width="420" height="909" alt="" loading="lazy" decoding="async" />
+            </div>
+            <div class="project-body">
+            <h3 class="project-name">GM Modular</h3>
             <div class="project-desc">
               Developed front-end components ensuring cross-browser
               compatibility and a seamless UX using ASP.NET MVC.
@@ -449,10 +485,14 @@
               class="project-link"
               >Live Site →</a
             >
-          </div>
-          <div class="project-card reveal-item">
-            <div class="project-num">04</div>
-            <div class="project-name">Ink Media</div>
+            </div>
+          </article>
+          <article class="project-card reveal-item">
+            <div class="project-shot">
+              <div class="shot-frame"><img class="shot-desktop" src="images/work/ink.webp" srcset="images/work/ink-960.webp 960w, images/work/ink.webp 1440w" sizes="(max-width: 800px) 84vw, 60vw" width="1440" height="900" alt="Ink Media home page, a wall of client websites on black" loading="lazy" decoding="async" /></div>
+            </div>
+            <div class="project-body">
+            <h3 class="project-name">Ink Media</h3>
             <div class="project-desc">
               Designed and engineered a landing page using GSAP animations for a
               bold, interactive brand experience.
@@ -469,10 +509,15 @@
               class="project-link"
               >Live Site →</a
             >
-          </div>
-          <div class="project-card reveal-item">
-            <div class="project-num">05</div>
-            <div class="project-name">Smartnet Software</div>
+            </div>
+          </article>
+          <article class="project-card reveal-item">
+            <div class="project-shot">
+              <div class="shot-frame"><img class="shot-desktop" src="images/work/smartnet.webp" srcset="images/work/smartnet-960.webp 960w, images/work/smartnet.webp 1440w" sizes="(max-width: 800px) 84vw, 60vw" width="1440" height="900" alt="Smartnet Software home page, with an SAP services banner" loading="lazy" decoding="async" /></div>
+              <img class="shot-phone" src="images/work/smartnet-mobile.webp" width="420" height="909" alt="" loading="lazy" decoding="async" />
+            </div>
+            <div class="project-body">
+            <h3 class="project-name">Smartnet Software</h3>
             <div class="project-desc">
               Rebuilt the company's core website from scratch as a custom
               WordPress theme, improving accessibility and overall user
@@ -493,7 +538,8 @@
               class="project-link"
               >Live Site →</a
             >
-          </div>
+            </div>
+          </article>
           <!-- Group Godown: hidden for now. Delete this comment's first and last lines to restore it.
           <div class="project-card reveal-item">
             <div class="project-num">07</div>
@@ -538,28 +584,21 @@
             >
           </div>
           -->
-          <div class="project-card reveal-item">
-            <div class="project-num">+More</div>
-            <div class="project-name">And counting...</div>
+          <div class="project-card project-card--more reveal-item">
+            <h3 class="project-name">And counting...</h3>
             <div class="project-desc">
               40+ websites built across industries. Freelance projects spanning
               real estate, e-commerce, and digital marketing.
             </div>
-            <div style="margin-top: auto">
-              <a
-                href="#contact"
-                class="btn-ghost"
-                style="font-size: 0.65rem; padding: 0.6rem 1rem"
-              >
-                Contact Me
-              </a>
-            </div>
+            <a href="#contact" class="btn-ghost">Contact Me</a>
           </div>
+        </div>
         </div>
       </section>
 
       <!-- SKILLS -->
       <section id="skills">
+        <div class="shape-slot" data-shape="layers" aria-hidden="true"></div>
         <div class="section-label">Skills</div>
         <h2 class="section-title">The stack behind the work</h2>
         <div class="skills-container skills-bento">
@@ -832,6 +871,7 @@
 
       <!-- CONTACT -->
       <section id="contact">
+        <div class="shape-slot" data-shape="plane" aria-hidden="true"></div>
         <div class="contact-inner">
           <h2 class="contact-big">
             Let's build something <span class="accent">great.</span>
@@ -1037,8 +1077,7 @@
     </div>
     -->
 
-    <script defer src="vendor/three.min.js"></script>
-    <script defer src="ribbon.js"></script>
+    <script defer src="particles.js"></script>
     <script defer src="script.js"></script>
   </body>
 </html>

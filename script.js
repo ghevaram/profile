@@ -1,4 +1,4 @@
-/* Buildless portfolio: Three.js ribbons, Canvas fallback, GSAP choreography. */
+/* Buildless portfolio: Three.js hero, GSAP choreography. */
 const root = document.documentElement;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -78,155 +78,35 @@ document.addEventListener('keydown', event => {
 });
 }
 
-// Light filaments: the WebGL ribbon when Three.js is available, else a 2D canvas.
+// Hero visual: the particle sculpture (particles.js). Earlier ideas (hero.js) can
+// still be compared with ?hero=pixels, ?hero=parts or ?hero=glass.
 (() => {
-  const canvas = document.getElementById('light-trails');
-  const webgl = window.createRibbonExperience?.(canvas, {
-    isLight: () => root.classList.contains('light'),
-    isPaused: () => motionPaused,
-    scrollY: now => scrollSource(now),
-  });
-  if (webgl) {
-    redrawBackground = webgl.draw;
-    refreshMotion = webgl.refresh;
+  const asked = new URLSearchParams(location.search).get('hero');
+  const kind = ['glass', 'pixels', 'parts'].includes(asked) ? asked : 'sculpture';
+  root.classList.add(`hero-${kind}`);
+  const show = create => {
+    const visual = create?.(document.getElementById('light-trails'), {
+      kind, isPaused: () => motionPaused, scrollY: now => scrollSource(now),
+    });
+    if (!visual) return;
+    redrawBackground = visual.draw;
+    refreshMotion = visual.refresh;
+  };
+  if (kind === 'sculpture') {
+    // The page paints first; the particles fade in from nothing straight after.
+    let started = false;
+    const begin = () => { if (!started) { started = true; show(window.createParticleSculpture); } };
+    requestAnimationFrame(() => setTimeout(begin));
+    setTimeout(begin, 1000);                            // in a background tab no frame comes
     return;
   }
-  const ctx = canvas.getContext('2d', { alpha: true });
-  if (!ctx) return;
-  let width = 0, height = 0, frame = 0, elapsed = 0, lastTime = 0;
-  let scroll = window.scrollY, pointerX = 0, pointerY = 0;
-  // Render sharp filaments once, then composite optical bloom from that image.
-  const strands = document.createElement('canvas');
-  const ink = strands.getContext('2d');
-  if (!ink) return;
-  const bloom = document.createElement('canvas');
-  const glow = bloom.getContext('2d');
-  if (!glow) return;
-  function bezier(a, b, c, d, t) {
-    const u = 1 - t;
-    return u*u*u*a + 3*u*u*t*b + 3*u*t*t*c + t*t*t*d;
-  }
-  function ribbon(t, lane, time) {
-    // The reference's signature: a bright, tight hairpin at the left of the
-    // glass panel, opening into a broad fan above and below it.
-    const turn = .365 + Math.sin(time * .19) * .018;
-    const center = .665 + Math.sin(time * .16) * .025;
-    const part = t < .5 ? t * 2 : (t - .5) * 2;
-    let x = t < .5
-      ? bezier(1.12, 1.03, turn - .008, turn, part)
-      : bezier(turn, turn + .008, .76, .87, part);
-    let y = t < .5
-      ? bezier(-.2, .23, center - .15, center, part)
-      : bezier(center, center + .15, .73, 1.28, part);
-    const fan = Math.pow(Math.abs(t - .5) * 2, 1.25);
-    x += lane * (.006 + .19 * fan);
-    y += lane * (.005 + .09 * fan) + Math.sin(t * 17 + lane * 4 + time * .35) * .008 * fan;
-    // Scroll carries the ribbon upwards, continuing the sweep behind sections.
-    const shift = Math.max(0, scroll / height);
-    y -= Math.sin(shift * 1.3) * .12;
-    return [x * width + pointerX * 5, y * height + pointerY * 4];
-  }
-  function draw() {
-    ctx.clearRect(0, 0, width, height);
-    ink.clearRect(0, 0, width, height);
-    const light = root.classList.contains('light');
-    const time = elapsed * .001;
-    const count = width < 700 ? 70 : 125;
-    ink.globalCompositeOperation = light ? 'source-over' : 'lighter';
-    for (let i = 0; i < count; i++) {
-      // Deterministic variation gives organic strands rather than an even wire grid.
-      const lane = Math.sin(i * 127.1) * .94;
-      const blue = i % 11 < 2;
-      const color = light ? (blue ? '63,133,165' : '89,131,30') : (blue ? '115,196,230' : '206,246,125');
-      const bright = i % 9 === 0;
-      const shimmer = .78 + Math.sin(i * 3.1 + time * .5) * .22;
-      ink.beginPath();
-      for (let j = 0; j <= 110; j++) {
-        const [x,y] = ribbon(j / 110, lane, time);
-        if (!j) ink.moveTo(x,y); else ink.lineTo(x,y);
-      }
-      ink.strokeStyle = `rgba(${color}, ${(bright ? .7 : .22) * shimmer * (light ? .55 : 1)})`;
-      ink.lineWidth = bright ? 1.6 : .65;
-      ink.stroke();
-    }
-    // Low-resolution bloom is fast enough for mobile, while retaining full-size
-    // filament detail. The concentrated turn naturally becomes almost white.
-    glow.clearRect(0, 0, bloom.width, bloom.height);
-    glow.drawImage(strands, 0, 0, bloom.width, bloom.height);
-    ctx.globalCompositeOperation = light ? 'source-over' : 'screen';
-    ctx.save();
-    ctx.globalAlpha = light ? .18 : .85;
-    ctx.filter = 'blur(34px)';
-    ctx.drawImage(bloom, 0, 0, width, height);
-    ctx.globalAlpha = light ? .28 : 1;
-    ctx.filter = 'blur(10px)';
-    ctx.drawImage(bloom, 0, 0, width, height);
-    ctx.globalAlpha = light ? .4 : .85;
-    ctx.filter = 'blur(3px)';
-    ctx.drawImage(bloom, 0, 0, width, height);
-    ctx.restore();
-    const [hx,hy] = ribbon(.5, 0, time);
-    const halo = ctx.createRadialGradient(hx,hy,0,hx,hy,width * .19);
-    halo.addColorStop(0, light ? 'rgba(150,190,70,.18)' : 'rgba(204,255,108,.32)');
-    halo.addColorStop(.25, light ? 'rgba(150,190,70,.08)' : 'rgba(153,202,52,.14)');
-    halo.addColorStop(1, 'rgba(140,180,40,0)');
-    ctx.fillStyle = halo;
-    ctx.fillRect(0,0,width,height);
-    ctx.drawImage(strands, 0, 0, width, height);
-    // Tiny suspended particles and bright motes travelling with the flow.
-    for (let i=0; i<45; i++) {
-      const t = (i * .023 + time * .018) % 1;
-      const [x,y] = ribbon(t, Math.sin(i * 7) * 1.7, time);
-      ctx.beginPath();
-      ctx.arc(x,y,i % 8 === 0 ? 1.5 : .65,0,Math.PI*2);
-      ctx.fillStyle = light ? 'rgba(72,112,40,.35)' : `rgba(227,255,182,${.2 + Math.sin(t*Math.PI)*.5})`;
-      ctx.fill();
-    }
-    ctx.globalCompositeOperation = 'source-over';
-  }
-  function tick(now) {
-    if (motionPaused || document.hidden) { frame = 0; lastTime = 0; return; }
-    if (now - lastTime >= 32) {
-      if (lastTime) elapsed += Math.min(now - lastTime, 80);
-      lastTime = now;
-      draw();
-    }
-    frame = requestAnimationFrame(tick);
-  }
-  function start() { if (!frame && !motionPaused && !document.hidden) frame = requestAnimationFrame(tick); }
-  function resize() {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    const ratio = Math.min(window.devicePixelRatio || 1, width < 700 ? 1 : 1.5);
-    strands.width = Math.round(width * ratio);
-    strands.height = Math.round(height * ratio);
-    ink.setTransform(ratio, 0, 0, ratio, 0, 0);
-    bloom.width = Math.round(width / 3);
-    bloom.height = Math.round(height / 3);
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    draw();
-  }
-  redrawBackground = draw;
-  refreshMotion = () => {
-    if (motionPaused && frame) { cancelAnimationFrame(frame); frame = 0; lastTime = 0; }
-    draw();
-    start();
-  };
-  window.addEventListener('resize', resize, { passive: true });
-  window.addEventListener('scroll', () => { scroll = window.scrollY; }, { passive: true });
-  window.addEventListener('pointermove', event => {
-    if (!finePointer.matches || motionPaused) return;
-    pointerX = event.clientX / width - .5;
-    pointerY = event.clientY / height - .5;
-  }, { passive: true });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && frame) { cancelAnimationFrame(frame); frame = 0; lastTime = 0; }
-    else start();
+  // Only the earlier ideas need Three.js, so it is loaded just for them.
+  const load = src => new Promise(done => {
+    const script = document.createElement('script');
+    script.src = src; script.onload = script.onerror = done;
+    document.head.appendChild(script);
   });
-  resize();
-  start();
+  load('vendor/three.min.js').then(() => load('hero.js')).then(() => show(window.createHeroVisual));
 })();
 
 // Scroll position and active navigation work independently of animation libraries.
@@ -359,6 +239,7 @@ updateScroll();
     window.scrollTo({ top: current, behavior: 'instant' });
     frame = current === target ? 0 : requestAnimationFrame(step);
   }
+  // The strip behind the page reads this, so both move in the same frame.
   scrollSource = now => { if (!frame) return window.scrollY; advance(now); return current; };
   window.addEventListener('wheel', event => {
     if (event.ctrlKey || event.metaKey || event.defaultPrevented || motionPaused || !finePointer.matches) return;
@@ -398,6 +279,80 @@ function splitText(element, characters = false) {
   return element.querySelectorAll('.text-piece');
 }
 
+// Selected work spiral: the section holds still while scrolling turns the
+// projects around the particle column. Each one pauses as it faces the reader.
+(() => {
+  const section = document.getElementById('projects'), stage = section.querySelector('.work-stage');
+  const cards = [...section.querySelectorAll('.project-card')], slot = section.querySelector('.shape-slot');
+  const flatShape = slot.dataset.shape, last = cards.length - 1, ANGLE = 58 * Math.PI / 180;
+  const count = document.createElement('div');
+  count.className = 'work-count'; count.setAttribute('aria-hidden', 'true');
+  stage.appendChild(count);
+  section.style.setProperty('--work-steps', last);
+  let on = false, front = -1;
+
+  function place() {
+    if (!on) return;
+    const box = section.getBoundingClientRect(), high = stage.offsetHeight, wide = root.clientWidth;
+    if (box.top > high * 1.2 || box.bottom < -high * 0.2) return;
+    let at;
+    if (box.top > 0) at = -0.55 * box.top / high;       // still arriving: the first project swings in
+    else {
+      const raw = Math.min(last, -box.top / (box.height - high) * last), whole = Math.min(last - 1, Math.floor(raw)), part = raw - whole;
+      at = whole + part * 0.15 + part * part * part * (part * (part * 6 - 15) + 10) * 0.85;
+    }
+    const radius = wide > 800 ? Math.min(wide * 0.48, 860) : wide * 0.82;
+    cards.forEach((card, i) => {
+      const off = i - at, far = Math.abs(off), angle = off * ANGLE;
+      const x = Math.sin(angle) * radius, z = (Math.cos(angle) - 1) * radius, y = (off * 0.087 + off * off * 0.031) * high;
+      card.style.transform = `translate3d(${x.toFixed(1)}px, calc(-50% + ${y.toFixed(1)}px), ${z.toFixed(1)}px) rotateY(${(angle * 0.72).toFixed(4)}rad)`;
+      card.style.opacity = Math.max(0, Math.min(1, 1.12 - far * 0.42 - Math.max(0, far - 1.1) * 1.4)).toFixed(3);
+      card.style.zIndex = 20 - Math.round(far * 4);
+      card.style.pointerEvents = far > 1.5 ? 'none' : '';
+      card.classList.toggle('is-away', card.style.opacity === '0.000');   // no glass to blur while it cannot be seen
+    });
+    slot.turned = at * ANGLE;
+    const now = Math.max(0, Math.min(last, Math.round(at)));
+    if (now !== front) {
+      front = now;
+      cards.forEach((card, i) => card.classList.toggle('is-front', i === front));
+      count.textContent = `${String(front + 1).padStart(2, '0')} / ${String(last + 1).padStart(2, '0')}`;
+    }
+  }
+  function goTo(i) {
+    const top = section.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + i / last * (section.offsetHeight - stage.offsetHeight), behavior: 'smooth' });
+  }
+  function choose() {
+    const wanted = !motionPaused && window.innerHeight >= 600;
+    if (wanted !== on) {
+      on = wanted; front = -1;
+      root.classList.toggle('work-spiral', on);
+      slot.dataset.shape = on ? 'code' : flatShape;
+      if (!on) delete slot.turned;
+      cards.forEach(card => {
+        window.gsap?.getTweensOf(card).forEach(tween => { tween.scrollTrigger?.kill(); tween.kill(); });
+        card.classList.remove('is-front', 'is-away'); card.removeAttribute('style');
+      });
+      window.ScrollTrigger?.refresh();
+    }
+    place();
+  }
+  section.addEventListener('click', event => {
+    const i = cards.indexOf(event.target.closest('.project-card'));
+    if (on && i >= 0 && i !== front) { event.preventDefault(); goTo(i); }
+  });
+  // Tabbing to a project's link brings that project to the front.
+  section.addEventListener('focusin', event => {
+    const i = cards.indexOf(event.target.closest('.project-card'));
+    if (on && i >= 0 && i !== front) goTo(i);
+  });
+  window.addEventListener('scroll', place, { passive: true });
+  window.addEventListener('resize', choose, { passive: true });
+  reducedMotion.addEventListener('change', choose);
+  choose();
+})();
+
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   const reveals = [];
@@ -421,6 +376,7 @@ if (window.gsap && window.ScrollTrigger) {
       reveals.push(tween);
     });
     document.querySelectorAll('.exp-grid, .projects-grid, .skills-container').forEach(group => {
+      if (group.matches('.work-spiral .projects-grid')) return;   // the spiral moves these itself
       [...group.children].forEach((card,index) => {
         reveals.push(gsap.from(card, {
           scrollTrigger: { trigger: card, start: 'top 94%', once: true },
@@ -503,22 +459,39 @@ if (window.gsap) {
   const ring = document.createElement('div');
   ring.className = 'cursor-ring';
   ring.setAttribute('aria-hidden', 'true');
+  const label = document.createElement('span');
+  label.textContent = 'View live site ↗';
+  ring.appendChild(label);
   document.body.appendChild(ring);
   const ringX = gsap.quickTo(ring, 'x', { duration: 0.5, ease: 'power3.out' });
   const ringY = gsap.quickTo(ring, 'y', { duration: 0.5, ease: 'power3.out' });
-  let ringShown = false;
+  let ringShown = false, pointerX = 0, pointerY = 0, checking = false;
+  // Over a project's screenshot the ring becomes a "View live site" label.
+  const shape = target => {
+    const shot = target?.closest?.('.project-link') && target.closest('.project-card').querySelector('.project-shot');
+    const box = shot?.getBoundingClientRect();
+    const onShot = Boolean(box) && pointerX >= box.left && pointerX <= box.right && pointerY >= box.top && pointerY <= box.bottom;
+    ring.classList.toggle('is-label', onShot);
+    ring.classList.toggle('is-active', !onShot && Boolean(target?.closest?.('a, button, .skill-item')));
+  };
   window.addEventListener('pointermove', event => {
     if (!finePointer.matches || motionPaused || event.pointerType !== 'mouse') { ring.classList.remove('is-visible'); ringShown = false; return; }
     if (!ringShown) { gsap.set(ring, { x: event.clientX, y: event.clientY }); ringShown = true; }
-    ringX(event.clientX);
-    ringY(event.clientY);
+    ringX(pointerX = event.clientX);
+    ringY(pointerY = event.clientY);
     ring.classList.add('is-visible');
-    ring.classList.toggle('is-active', Boolean(event.target.closest?.('a, button, .skill-item, .project-card')));
+    shape(event.target);
+  }, { passive: true });
+  // Scrolling moves the page under a resting pointer.
+  window.addEventListener('scroll', () => {
+    if (!ringShown || checking) return;
+    checking = true;
+    requestAnimationFrame(() => { checking = false; shape(document.elementFromPoint(pointerX, pointerY)); });
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { ring.classList.remove('is-visible'); ringShown = false; });
 }
 
-// The hero glass panel leans toward the pointer, like the ribbon behind it.
+// The hero glass panel leans toward the pointer, like the shapes behind it.
 if (window.gsap) {
   const panel = document.querySelector('.hero-right');
   const sideBySide = window.matchMedia('(min-width: 801px)');
@@ -546,41 +519,6 @@ if (window.gsap) {
   window.addEventListener('scroll', () => { if (window.scrollY >= window.innerHeight) settle(); }, { passive: true });
   sideBySide.addEventListener('change', settle);
   reducedMotion.addEventListener('change', settle);
-}
-
-if (window.gsap) {
-  document.querySelectorAll('.project-card').forEach(card => {
-    const rotateX = gsap.quickTo(card, 'rotationX', { duration: 0.35, ease: 'power3.out' });
-    const rotateY = gsap.quickTo(card, 'rotationY', { duration: 0.35, ease: 'power3.out' });
-
-    const resetTilt = () => {
-      card.classList.remove('is-tilting');
-      rotateX(0);
-      rotateY(0);
-    };
-
-    card.addEventListener('pointermove', event => {
-      if (!finePointer.matches || motionPaused || event.pointerType !== 'mouse') return;
-      const bounds = card.getBoundingClientRect();
-      const x = gsap.utils.clamp(-1, 1, (event.clientX - bounds.left) / bounds.width * 2 - 1);
-      const y = gsap.utils.clamp(-1, 1, (event.clientY - bounds.top) / bounds.height * 2 - 1);
-      if (!card.classList.contains('is-tilting')) {
-        gsap.set(card, { transformPerspective: 900 });
-        card.classList.add('is-tilting');
-      }
-      rotateX(-y * 6);
-      rotateY(x * 7);
-    }, { passive: true });
-
-    card.addEventListener('pointerleave', resetTilt);
-    reducedMotion.addEventListener('change', () => {
-      if (!reducedMotion.matches) return;
-      rotateX.tween.pause();
-      rotateY.tween.pause();
-      card.classList.remove('is-tilting');
-      gsap.set(card, { rotationX: 0, rotationY: 0 });
-    });
-  });
 }
 
 // Skill icons: draw in as they scroll into view, replay on hover. A replay
@@ -738,3 +676,29 @@ document.querySelectorAll('.skill-card').forEach(card => {
     card.style.setProperty('--my', `${event.clientY - box.top}px`);
   }, { passive: true });
 });
+
+// Job list beside the experience cards: marks the job being read.
+(() => {
+  const career = document.querySelector('.career');
+  if (!career) return;
+  const rows = [...career.querySelectorAll('.career-row')];
+  const cards = rows.map(row => document.querySelector(row.hash));
+  let current = -1, pending = false;
+  function update() {
+    pending = false;
+    const line = 260; // a little below where a clicked card lands
+    let nearest = 0, best = Infinity;
+    cards.forEach((card, index) => {
+      const box = card.getBoundingClientRect();
+      const distance = Math.max(box.top - line, line - box.bottom, 0);
+      if (distance < best) { best = distance; nearest = index; }
+    });
+    if (nearest === current) return;
+    current = nearest;
+    rows.forEach((row, index) => row.classList.toggle('is-current', index === current));
+  }
+  const queue = () => { if (!pending) { pending = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue, { passive: true });
+  update();
+})();
